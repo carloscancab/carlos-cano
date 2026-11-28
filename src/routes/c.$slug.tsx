@@ -212,19 +212,21 @@ function CategoryPage() {
         </section>
       ) : null}
 
-      {bands.map((slug) => (
-        <CollectionBand
-          key={slug}
-          slug={slug}
-          compactReports={slug === "d-core"}
-          category={
-            (slug === "7702" || slug === "coalition") &&
-            category.slug === "promotional"
-              ? undefined
-              : category.slug
-          }
-        />
-      ))}
+      {!isNarrative
+        ? bands.map((slug) => (
+            <CollectionBand
+              key={slug}
+              slug={slug}
+              compactReports={slug === "d-core"}
+              category={
+                (slug === "7702" || slug === "coalition") &&
+                category.slug === "promotional"
+                  ? undefined
+                  : category.slug
+              }
+            />
+          ))
+        : null}
 
       {isMultimedia && featuredEp ? (
         <section className="border-t border-rule">
@@ -276,7 +278,7 @@ function CategoryPage() {
               (isMultimedia ? 2 : 0) +
               (videos.length ? 1 : 0) +
               (cases.length ? 1 : 0) +
-              bands.length,
+              (isNarrative ? 0 : bands.length),
           ).padStart(2, "0")}
           source={group.source}
           items={group.items}
@@ -287,6 +289,17 @@ function CategoryPage() {
           }
         />
       ))}
+
+      {isNarrative
+        ? bands.map((slug) => (
+            <CollectionBand
+              key={slug}
+              slug={slug}
+              compactReports={slug === "d-core"}
+              category={category.slug}
+            />
+          ))
+        : null}
 
       {isMultimedia && maximiliano.length ? (
         <section className="border-t border-rule">

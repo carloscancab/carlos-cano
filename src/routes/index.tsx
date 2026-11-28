@@ -50,6 +50,28 @@ function Home() {
                 <strong className="font-medium text-fg">totaling $75M+</strong>.
               </li>
               <li>
+                Built{" "}
+                <Link
+                  to="/brands/$slug"
+                  params={{ slug: "chain-abstraction" }}
+                  className={`${bioLink} font-medium text-fg`}
+                >
+                  one of the narratives that dominated Web3 conversations
+                </Link>{" "}
+                for over a year.
+              </li>
+              <li>
+                Taken products{" "}
+                <Link
+                  to="/brands/$slug"
+                  params={{ slug: "universal-x" }}
+                  className={`${bioLink} font-medium text-fg`}
+                >
+                  from idea to top-10
+                </Link>{" "}
+                in extremely competitive sectors.
+              </li>
+              <li>
                 <strong className="font-medium text-fg">
                   Deep expertise in Web3 and crypto
                 </strong>
@@ -71,28 +93,6 @@ function Home() {
                   product documentation
                 </Link>
                 .
-              </li>
-              <li>
-                Built{" "}
-                <Link
-                  to="/brands/$slug"
-                  params={{ slug: "chain-abstraction" }}
-                  className={`${bioLink} font-medium text-fg`}
-                >
-                  one of the narratives that dominated Web3 conversations
-                </Link>{" "}
-                for over a year.
-              </li>
-              <li>
-                Taken products{" "}
-                <Link
-                  to="/brands/$slug"
-                  params={{ slug: "universal-x" }}
-                  className={`${bioLink} font-medium text-fg`}
-                >
-                  from idea to top-10
-                </Link>{" "}
-                in extremely competitive sectors.
               </li>
               <li>
                 A passion for{" "}
