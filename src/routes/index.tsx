@@ -84,15 +84,18 @@ function Home() {
                 >
                   institutional research
                 </Link>
-                {" "}and{" "}
+                .
+              </li>
+              <li>
+                Written{" "}
                 <Link
                   to="/c/$slug"
                   params={{ slug: "technical" }}
                   className={bioLink}
                 >
                   product documentation
-                </Link>
-                .
+                </Link>{" "}
+                for Particle Network and Panther Protocol.
               </li>
               <li>
                 A passion for{" "}

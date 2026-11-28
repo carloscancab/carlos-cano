@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const links = [
   { to: "/brands" as const, label: "Cases" },
   { to: "/contents" as const, label: "Contents" },
-  { to: "/now" as const, label: "Now" },
 ];
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -112,12 +111,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
               {SITE.role} for web3.
             </p>
-            <Link
-              to="/now"
-              className="mt-4 inline-flex min-h-11 items-center text-xs tracking-[0.16em] text-muted uppercase hover:text-fg"
-            >
-              What I am doing now
-            </Link>
           </div>
           <div className="text-sm leading-relaxed text-muted">
             <p className="text-xs tracking-[0.16em] text-faint uppercase">

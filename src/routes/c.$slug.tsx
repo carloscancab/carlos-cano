@@ -8,8 +8,11 @@ import { MetaLine } from "@/components/site-shell";
 import {
   SITE,
   CATEGORY_BANDS,
+  NARRATIVE_CHA_LEAD,
+  NARRATIVE_PANTHER_RAISE,
   articlesBySource,
   articlesForCategory,
+  articlesInOrder,
   featuredCases,
   getCategory,
   sortVideos,
@@ -74,13 +77,18 @@ function SectionHead({
 function CategoryPage() {
   const { category, pieces, bands } = Route.useLoaderData();
   const bandSet = new Set(bands);
-  const rest = pieces.filter(
-    (a) => !a.collection || !bandSet.has(a.collection),
-  );
   const isMultimedia = category.slug === "multimedia";
   const isTechnical = category.slug === "technical";
   const isNarrative = category.slug === "narrative";
   const isPromotional = category.slug === "promotional";
+  const narrativeLeadSlugs = new Set<string>(
+    isNarrative ? [...NARRATIVE_CHA_LEAD, ...NARRATIVE_PANTHER_RAISE] : [],
+  );
+  const rest = pieces.filter(
+    (a) =>
+      (!a.collection || !bandSet.has(a.collection)) &&
+      !narrativeLeadSlugs.has(a.slug),
+  );
   const cases = isNarrative ? featuredCases() : [];
   const videos = sortVideos(
     (isMultimedia || isPromotional
@@ -192,6 +200,25 @@ function CategoryPage() {
         </section>
       ) : null}
 
+      {isNarrative ? (
+        <>
+          <SourceChapter
+            index="01"
+            source="Chain abstraction"
+            dek="The pieces that made the narrative dominate Web3 conversations for over a year."
+            items={articlesInOrder(NARRATIVE_CHA_LEAD)}
+            featuredGrid={false}
+          />
+          <SourceChapter
+            index="02"
+            source="Panther’s raise"
+            dek="Narrative and papers that supported the $22M public sale."
+            items={articlesInOrder(NARRATIVE_PANTHER_RAISE)}
+            featuredGrid={false}
+          />
+        </>
+      ) : null}
+
       {videos.length ? (
         <section className="border-t border-rule">
           <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-16">
@@ -273,12 +300,14 @@ function CategoryPage() {
         <SourceChapter
           key={group.source}
           index={String(
-            i +
-              1 +
-              (isMultimedia ? 2 : 0) +
-              (videos.length ? 1 : 0) +
-              (cases.length ? 1 : 0) +
-              (isNarrative ? 0 : bands.length),
+            isNarrative
+              ? i + 3
+              : i +
+                1 +
+                (isMultimedia ? 2 : 0) +
+                (videos.length ? 1 : 0) +
+                (cases.length ? 1 : 0) +
+                bands.length,
           ).padStart(2, "0")}
           source={group.source}
           items={group.items}
@@ -336,11 +365,13 @@ function SourceChapter({
   source,
   items,
   featuredGrid,
+  dek,
 }: {
   index: string;
   source: string;
   items: Article[];
   featuredGrid: boolean;
+  dek?: string;
 }) {
   const featured = featuredGrid ? items.filter((a) => a.featured) : [];
   const rest = featuredGrid ? items.filter((a) => !a.featured) : items;
@@ -351,19 +382,21 @@ function SourceChapter({
           kicker={`${index} · ${items.length} ${items.length === 1 ? "piece" : "pieces"}`}
           title={source}
         >
-          {source === "Particle Network"
-            ? "Announcements, product posts, and reports."
-            : source === "Panther Protocol"
-              ? "Protocol posts, the raise, and privacy explainers."
-              : source === "Panther Academy"
-                ? "Explainers on zero-knowledge, staking, and DeFi."
-                : source === "D-Core"
-                  ? "Public primers."
-                  : source === "Fringe Finance"
-                    ? "Lending, the model, and the roadmap."
-                    : source === "7702 Collective"
-                      ? "The collective and its first report."
-                      : `${items.length} pieces.`}
+          {dek
+            ? dek
+            : source === "Particle Network"
+              ? "Announcements, product posts, and reports."
+              : source === "Panther Protocol"
+                ? "Protocol posts, the raise, and privacy explainers."
+                : source === "Panther Academy"
+                  ? "Explainers on zero-knowledge, staking, and DeFi."
+                  : source === "D-Core"
+                    ? "Public primers."
+                    : source === "Fringe Finance"
+                      ? "Lending, the model, and the roadmap."
+                      : source === "7702 Collective"
+                        ? "The collective and its first report."
+                        : `${items.length} pieces.`}
         </SectionHead>
         {featured.length ? (
           <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2">

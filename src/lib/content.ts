@@ -145,7 +145,8 @@ export const SITE = {
     "10+ years of branding and content experience, collaborating on fundraises totaling $75M+.",
     "Built one of the narratives that dominated Web3 conversations for over a year.",
     "Taken products from idea to top-10 in extremely competitive sectors.",
-    "Deep expertise in Web3 and crypto, collaborating on different projects with names like Binance Labs, Circle, and Solana.",
+    "Deep expertise in Web3 and crypto, collaborating on different projects with names like Binance Labs, Circle, and Solana, including institutional research.",
+    "Written product documentation for Particle Network and Panther Protocol.",
     "A passion for turning complex ideas into marketable concepts.",
   ],
   reconstruction:
@@ -305,6 +306,7 @@ export const articles: Article[] = [
     href: "https://blog.particle.network/quantifying-the-impact-of-chain-abstraction-exposing-web3s-inefficiencies/",
     source: "Particle Network",
     also: ["retail", "institutional"],
+    alsoCategory: ["narrative"],
   },
   {
     slug: "mapping-the-territory",
@@ -318,6 +320,7 @@ export const articles: Article[] = [
     href: "https://blog.particle.network/chain-abstraction-landscape-report/",
     source: "Particle Network",
     also: ["institutional"],
+    alsoCategory: ["narrative"],
   },
   {
     slug: "the-limits-and-the-core",
@@ -330,6 +333,7 @@ export const articles: Article[] = [
     coverAlt: "Multi-level chain abstraction",
     href: "https://blog.particle.network/chain-abstraction-levels-user-experience/",
     source: "Particle Network",
+    alsoCategory: ["narrative"],
   },
   {
     slug: "welcome-to-universalx",
@@ -385,6 +389,7 @@ export const articles: Article[] = [
     source: "Particle Network",
     collection: "coalition",
     also: ["institutional"],
+    alsoCategory: ["narrative"],
   },
   {
     slug: "particle-25m-raise",
@@ -1079,6 +1084,7 @@ export const articles: Article[] = [
     href: "https://blog.particle.network/web3-fragmentation-report-2025/",
     source: "Particle Network",
     also: ["retail", "institutional"],
+    alsoCategory: ["narrative"],
   },
   {
     slug: "panther-public-sale",
@@ -1124,7 +1130,7 @@ export const articles: Article[] = [
     source: "Panther Protocol",
     collection: "papers",
     also: ["institutional"],
-    alsoCategory: ["research"],
+    alsoCategory: ["research", "narrative"],
   },
   {
     slug: "panther-litepaper",
@@ -1139,7 +1145,7 @@ export const articles: Article[] = [
     source: "Panther Protocol",
     collection: "papers",
     also: ["b2b"],
-    alsoCategory: ["research"],
+    alsoCategory: ["research", "narrative"],
   },
   {
     slug: "panther-onepager",
@@ -1154,7 +1160,7 @@ export const articles: Article[] = [
     source: "Panther Protocol",
     collection: "papers",
     also: ["b2b"],
-    alsoCategory: ["research"],
+    alsoCategory: ["research", "narrative"],
   },
   {
     slug: "introducing-parti",
@@ -1759,6 +1765,36 @@ export function getCategory(slug: string): ContentCategory | undefined {
 
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
+}
+
+/** Thought-leadership pieces that made the chain abstraction narrative big. */
+export const NARRATIVE_CHA_LEAD = [
+  "what-is-chain-abstraction",
+  "modular-l1-chain-abstraction",
+  "state-of-web3-fragmentation",
+  "the-limits-and-the-core",
+  "mapping-the-territory",
+  "the-chain-abstraction-coalition",
+  "cha-relevant-2025",
+  "fragmentation-2025",
+  "lessons-from-a-chain-agnostic-app",
+  "transcending-onchain",
+  "particle-chain-avalanche",
+  "particle-2025-review",
+] as const;
+
+/** Narrative and papers that supported Panther Protocol’s $22M public sale. */
+export const NARRATIVE_PANTHER_RAISE = [
+  "panther-litepaper",
+  "panther-whitepaper",
+  "panther-onepager",
+  "panther-privacy-suite",
+] as const;
+
+export function articlesInOrder(slugs: readonly string[]): Article[] {
+  return slugs
+    .map((slug) => getArticle(slug))
+    .filter((a): a is Article => Boolean(a));
 }
 
 export function getBrand(slug: string): Brand | undefined {

@@ -7,6 +7,7 @@ export const Route = createFileRoute("/now")({
   head: () => ({
     meta: [
       { title: `Now — Carlos Cano` },
+      { name: "robots", content: "noindex, nofollow" },
       ...shareMeta({
         title: "Now — Carlos Cano",
         description: `What I am doing now. ${NOW.lede}`,
