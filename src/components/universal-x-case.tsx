@@ -481,7 +481,7 @@ export function UniversalXCase() {
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
             <li>
               Turn chain abstraction into a product people could open and
-              trade with on day one, not an SDK for later.
+              trade with on day one.
             </li>
             <li>
               Solve the multi-wallet, multi-platform problem: tokens from

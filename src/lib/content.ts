@@ -1207,7 +1207,7 @@ export const articles: Article[] = [
   {
     slug: "particle-2025-review",
     title: "2025 in review",
-    dek: "UniversalX, the SDK, the TGE, the Avalanche L1.",
+    dek: "UniversalX, the SDK, the TGE, and the Avalanche L1.",
     audience: "b2b",
     category: "narrative",
     date: "2026-01-08",

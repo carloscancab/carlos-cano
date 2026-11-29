@@ -476,14 +476,13 @@ export function ChainAbstractionCase() {
         <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
             <strong>
-              However, we at Particle had bigger ambitions, and knew that the
-              panorama was changing quickly.
+              However, we at Particle had bigger ambitions, and we knew the
+              landscape was changing quickly.
             </strong>
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             <strong>
-              As such, the winner in crypto’s UX category was far from
-              determined.
+              The winner in crypto’s UX category was far from decided.
             </strong>
           </p>
           <p className="mt-4 text-lg leading-relaxed">
@@ -904,16 +903,13 @@ export function ChainAbstractionCase() {
 
         <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
-            We knew what our product needed to do to be a true solution:
-          </p>
-          <p className="mt-5 text-lg leading-relaxed">
-            <strong>
-              Leverage our existing positioning, partner network, and
-              technology. The category was built in a way we could win.
-            </strong>
+            Defining the levels also told us what our product had to be: an
+            account-level solution, built on the positioning, partner network,
+            and technology we already had. We drew the category so we could
+            win it.
           </p>
           <p className="mt-10 text-lg leading-relaxed">
-            What followed was the product: a solution we could actually ship.
+            Then we had to ship it.
           </p>
         </div>
 
@@ -946,12 +942,12 @@ export function ChainAbstractionCase() {
             that sits across chains. One address. Assets sit wherever they
             actually are, but the user can treat them as one balance. You don’t
             pick a network, do not bridge, do not hold gas tokens for every
-            chain. Accounts were linked to a Web2-generated one, building upon
-            our existing successful product.
+            chain. Each account could be tied to a social login, building on
+            the wallet product we already had.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            The UX was exactly what the user wants: What do they see? Their
-            money, that’s what they care about!
+            The UX put the one thing users care about front and center: their
+            money.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             For builders, the setup was modular, so they could better adapt it
@@ -1658,13 +1654,6 @@ export function ChainAbstractionCase() {
           Tria, OneBalance, Arcana, and Okto started shipping under the same
           promise: one account, one balance, any chain.
         </p>
-        <p className="mt-5 text-lg leading-relaxed">
-          Polygon on the AggLayer, NEAR and Illia Polosukhin, Arcana, and
-          Messari’s Crypto Theses 2025 treated chain abstraction as a
-          category, not a Particle product. Teams such as Mono, Tria,
-          OneBalance, Arcana, and Okto started shipping under the same
-          phrasing: one account, one balance, any chain.
-        </p>
       </div>
 
       <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
@@ -1736,8 +1725,7 @@ export function ChainAbstractionCase() {
           <p className="text-lg leading-relaxed">
             <strong>
               We named the destination and shipped the account that made the
-              definition real. What that account became in the market is the
-              next case.
+              definition real.
             </strong>
           </p>
           <p className="mt-8 font-display text-2xl font-bold">
@@ -1828,7 +1816,7 @@ export function ChainAbstractionCase() {
             href="https://blog.particle.network/2025-review/"
             kicker="Article · January 2026"
             title="2025 in review"
-            dek="UniversalX, the SDK, the TGE, the Avalanche L1."
+            dek="UniversalX, the SDK, the TGE, and the Avalanche L1."
             thumb="/images/og/2025-review.jpg"
             thumbAlt="2025 in review"
           
@@ -1839,9 +1827,10 @@ export function ChainAbstractionCase() {
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
           <Subhead className="mt-0">Positioning for RWAs</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The chain abstraction narrative also had a next chapter: position
-            Particle for the wave of real-world assets and stablecoins coming
-            onchain.
+            RWAs and stablecoins were the next wave of value coming onchain,
+            and they were going to arrive fragmented unless someone made them
+            usable as one balance. We positioned Universal Accounts as that
+            layer.
           </p>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
             <li>
@@ -1851,7 +1840,8 @@ export function ChainAbstractionCase() {
             </li>
             <li>
               That same season, Particle was on the ground at Korea Blockchain
-              Week in Seoul and at Token2049 in Singapore. We joined an
+              Week in Seoul, including a keynote at Solana’s Stable Future
+              event, and at Token2049 in Singapore. We joined an
               interoperability panel at DeFi x RWA, hosted by OKX and Tokka,
               and on 2 October we hosted RWA Unfiltered: Hot Takes, Hard
               Truths & Candid Debates, a brunch in Singapore with industry
