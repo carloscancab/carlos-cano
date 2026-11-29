@@ -1742,13 +1742,14 @@ export function ChainAbstractionCase() {
               Particle docs
             </Link>
             , the{" "}
-            <Link
-              to="/audience/$slug"
-              params={{ slug: "institutional" }}
+            <a
+              href="https://7702collective.com/"
+              target="_blank"
+              rel="noopener"
               className="underline underline-offset-4 hover:text-fg"
             >
               7702 Collective
-            </Link>
+            </a>
             , and{" "}
             <Link
               to="/studio"
