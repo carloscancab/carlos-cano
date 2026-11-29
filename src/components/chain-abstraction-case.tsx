@@ -28,7 +28,6 @@ const toc = [
   },
   { id: "channels", label: "Channels and campaigns" },
   { id: "partners", label: "Partners" },
-  { id: "aligning-the-team", label: "Aligning the team" },
   { id: "launching", label: "Launching" },
   { id: "results", label: "Results" },
   { id: "beyond-the-launch", label: "Beyond the launch: 7702 and RWAs" },
@@ -476,6 +475,13 @@ export function ChainAbstractionCase() {
               determined.
             </strong>
           </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            <strong>
+              A couple of teams were already trying to apply
+              interoperability in a generalized way. Nobody was taking the
+              opportunity to name the category.
+            </strong>
+          </p>
         </div>
       </section>
 
@@ -614,7 +620,7 @@ export function ChainAbstractionCase() {
               {
                 n: "07",
                 title: "Take an MVP to market",
-                dek: "Pioneer was the testnet. Co-testnets with partners: people sent, swapped, and held a unified balance while the network was still in rehearsal.",
+                dek: "Let a community form around an early solution, drive initial usage, learn from real-world use cases, and let our partner ecosystem drive real users into us.",
               },
               {
                 n: "08",
@@ -629,12 +635,12 @@ export function ChainAbstractionCase() {
               {
                 n: "10",
                 title: "Launch our solution to market",
-                dek: "We used the moment we had built to launch our solution to market, and put it in people’s hands.",
+                dek: "Take full advantage of the momentum we built to put our product in people’s hands.",
               },
               {
                 n: "11",
                 title: "Become our own ecosystem",
-                dek: "The work did not stop at launch. The next step was to become an ecosystem: the coalition, the accounts in the market, and the chapters that followed.",
+                dek: "The chapters that followed. Build revenue, find product-market fit, and enter new markets.",
               },
             ].map((step) => (
               <li
@@ -678,7 +684,7 @@ export function ChainAbstractionCase() {
           Step 1 · Defining the problem in public
         </p>
         <p className="mt-4 font-display text-2xl leading-snug sm:text-3xl">
-          So we began defining the problem. And ringing the alarm.
+          We began by openly defining the problem and ringing the alarm.
         </p>
         <div className="mt-10">
           <ArticleHead
@@ -774,14 +780,15 @@ export function ChainAbstractionCase() {
 
         <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
           <Subhead id="positioning-category" className="mt-0">
-            Step 2 · Chain abstraction
+            Step 2 · Branding the solution: Chain abstraction
           </Subhead>
           <Subhead>The name</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            Once the tax had a name, the destination needed one too. We
+            Once the problem had a name, the destination needed one too. We
             published a definition. “Omnichain smart accounts” is a spec.
             “Our L1” is a sales pitch. “Chain abstraction” described the
-            outcome, not our stack.
+            outcome in a way multiple solutions could identify with it. We
+            broadened the category beyond our stack on purpose.
           </p>
 
           <div className="mt-10">
@@ -853,7 +860,7 @@ export function ChainAbstractionCase() {
                   className="w-full"
                 />
                 <figcaption className="mt-3 text-base leading-relaxed text-muted">
-                  BTC Connect.
+                  Our takes on crypto’s abstracted future.
                 </figcaption>
               </figure>
               <figure>
@@ -863,7 +870,7 @@ export function ChainAbstractionCase() {
                   className="w-full"
                 />
                 <figcaption className="mt-3 text-base leading-relaxed text-muted">
-                  Intent-centric architecture.
+                  Intent-centric architecture in theory vs in practice.
                 </figcaption>
               </figure>
               <figure className="sm:col-span-2">
@@ -873,7 +880,7 @@ export function ChainAbstractionCase() {
                   className="mx-auto max-w-md"
                 />
                 <figcaption className="mt-3 text-base leading-relaxed text-muted">
-                  The levels article, posted.
+                  The levels article.
                 </figcaption>
               </figure>
             </div>
@@ -883,26 +890,14 @@ export function ChainAbstractionCase() {
           <p className="text-lg leading-relaxed">
             We knew what our product needed to do to be a true solution:
           </p>
-          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
-            <li>
+          <p className="mt-5 text-lg leading-relaxed">
+            <strong>
               Leverage our existing positioning, partner network, and
-              technology. We were not a brand-new name, and we had existing,
-              valuable connections that valued UX.
-            </li>
-            <li>
-              Eliminate the main problems of an ecosystem with 1000 chains:
-              bridging, multiple gas tokens, and scattered balances, within a
-              simple interface.
-            </li>
-            <li>
-              A strategic launch that made users and builders alike excited.
-              In Web3 infra, even if you’re not interacting directly with the
-              final consumer, you need to constantly engage them.
-            </li>
-          </ul>
+              technology. The category was built in a way we could win.
+            </strong>
+          </p>
           <p className="mt-10 text-lg leading-relaxed">
-            The report made the problem public, and obvious. What followed was
-            the product: a solution we could actually ship.
+            What followed was the product: a solution we could actually ship.
           </p>
         </div>
 
@@ -1045,28 +1040,43 @@ export function ChainAbstractionCase() {
         <Chapter id="channels" n="05" title="Channels and campaigns">
           <Subhead>What worked</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            This section is the takeaway: which of those channels actually
-            moved the narrative, and why.
-          </p>
-          <p className="mt-8 text-lg leading-relaxed">
-            The channels were informed by what is common in Web3:
+            Our main channels were informed by what is common in Web3:
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
-            <li>Discord, Telegram, and above all X.</li>
+            <li>Discord</li>
+            <li>Telegram</li>
+            <li>And above all, X.</li>
           </ul>
           <p className="mt-6 text-lg leading-relaxed">
             We deliberately ignored:
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
-            <li>Pre-releases.</li>
+            <li>Press releases.</li>
             <li>Paid advertising on sites.</li>
-            <li>Over-indexing our spend on research.</li>
+            <li>
+              Social networks focused on price conversations. We could only
+              shine wherever users were relatively technical.
+            </li>
           </ul>
           <p className="mt-6 text-lg leading-relaxed">We bet on:</p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
             <li>
-              Campaigns aimed directly at our users, that we could incentivize
-              through our partner network.
+              Strong research, either our own or contributing to others’,
+              that could be echoed elsewhere.
+            </li>
+            <li>Excellent organic content.</li>
+            <li>SEO and GEO.</li>
+            <li>
+              Building strong relationships with existing infrastructure
+              users.
+            </li>
+            <li>
+              Creating a powerful network with other projects within our
+              sphere.
+            </li>
+            <li>
+              Engagement campaigns aimed directly at our users, that we could
+              incentivize through our partner network.
             </li>
             <li>
               KOLs (key opinion leaders) who helped amplify our message.
@@ -1081,6 +1091,32 @@ export function ChainAbstractionCase() {
             This worked in part because of the specific moment. Web3 changes
             fast, so you have to test a lot, and ride the trends.
           </p>
+          <Subhead>Three audiences, three funnels</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The same story had to reach three very different rooms, each with
+            its own pipeline and incentives.
+          </p>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+            <li>
+              <strong>Users.</strong> Particle Pioneer let people send, swap,
+              hold a unified balance, and pay gas in any token while the
+              network was still in rehearsal. By go-live, it had 1.6 million
+              users. UniversalX later gave them a product to put real money
+              into.
+            </li>
+            <li>
+              <strong>Builders.</strong> The formal definition, the landscape
+              map, the Chain Abstraction Coalition, and the co-testnets gave
+              other teams a category to stand in, and a reason to integrate
+              Universal Accounts.
+            </li>
+            <li>
+              <strong>Investors and partners.</strong> The narrative, the
+              research, and the traction fed the materials leadership and BD
+              took into every meeting: white papers, one-pagers, decks, and
+              demos.
+            </li>
+          </ul>
         </Chapter>
 
         <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
@@ -1103,27 +1139,24 @@ export function ChainAbstractionCase() {
           <p className="mt-5 text-lg leading-relaxed">
             The fragmentation report, the formal definition, the levels
             piece, and the landscape map were the pieces we could take into
-            those rooms and leave in the feed. They named the tax and the
-            destination, and they showed who could stand in the category. The
-            articles themselves stay in The positioning. The landscape map is
-            in Partners.
+            every room and leave in the feed. They named the problem and the
+            destination, and they showed who could stand in the category.
           </p>
 
           <Subhead>02 · Research</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The research was there to serve the campaigns, not to become the
-            spend. We did not over-index on it.
+            Research was the backbone of the campaigns: our own, and our
+            contributions to others’, built to be echoed elsewhere.
           </p>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
             <li>
-              The main piece was the State of Web3 fragmentation report, in
-              The positioning. It quantified the tax and gave the industry
+              The main piece was the State of Web3 fragmentation report. It
+              quantified the cost of fragmentation and gave the industry
               something it could not ignore.
             </li>
             <li>
-              The landscape map, in Partners, was research we also used as
-              content: who was in which lane, and who could stand in the
-              category.
+              The landscape map was research we also used as content: who
+              was in which lane, and who could stand in the category.
             </li>
           </ul>
 
@@ -1162,24 +1195,6 @@ export function ChainAbstractionCase() {
             </Carousel>
           </div>
           <div className="mx-auto max-w-2xl px-5 sm:px-6">
-          <p className="mt-5 text-lg leading-relaxed">
-            The echo, the proof the channels reached past our own audience,
-            is in Results.
-          </p>
-          <p className="mt-5 text-lg leading-relaxed">
-            And, in the channels we had chosen:
-          </p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
-            <li>
-              KOLs (key opinion leaders) who helped amplify the message.
-            </li>
-            <li>A newsletter we bet on building.</li>
-            <li>
-              A presence in the conversations of the moment, at in-person
-              events and in X Spaces.
-            </li>
-          </ul>
-
           <Subhead>04 · MVP / testnet</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Pioneer was the testnet. Co-testnets with partners. People sent,
@@ -1196,10 +1211,6 @@ export function ChainAbstractionCase() {
             million users, more than 200 million Universal Account testnet
             transactions, and four waves of co-testnets with 11 Coalition
             members, including Arbitrum, Base, Berachain, and Taiko.
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-muted">
-            Source: “Universal Accounts Are Going Live,” Particle Network, 9
-            September 2024.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <figure>
@@ -1225,6 +1236,7 @@ export function ChainAbstractionCase() {
           </div>
 
           <Subhead>05 · Ecosystem initiatives</Subhead>
+          <Subhead>The coalition as co-marketing</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             The Coalition was how we expanded the ecosystem. Sixty-plus
             networks signed on. That shared banner is what let other teams
@@ -1232,32 +1244,92 @@ export function ChainAbstractionCase() {
             slide.
           </p>
 
-          <Subhead>06 · Direct B2B messaging and sales enablement</Subhead>
-          <Placeholder label="Draft">
-            <p>
-              The narrative and the solution had to be ready for BD to
-              confirm integrations, not only for the feed. Same story we were
-              telling in public: the tax, the destination, Universal Accounts
-              as the product, and the Coalition as proof the category was
-              bigger than us.
-            </p>
-            <p className="mt-3 italic text-muted">
-              The specific materials we put in those conversations still need
-              to be named.
-            </p>
-          </Placeholder>
-
-          <Subhead>07 · Investor relations enablement</Subhead>
-          <Placeholder label="Draft">
-            <p>
-              The same narrative had to be ready for leadership to close
-              investors. We used that story in public for the $25M raise, as
-              Results already states.
-            </p>
-            <p className="mt-3 italic text-muted">
-              The specific investor materials still need to be named.
-            </p>
-          </Placeholder>
+          <Subhead>06 · Enablement: same story, every room</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The narrative and the solution had to be ready for BD to confirm
+            integrations and for leadership to close investors, not only for
+            the feed. Every room got the same story: the problem, the
+            destination, Universal Accounts as the product, and the Coalition
+            as proof the category was bigger than us.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            We turned it into a full kit:
+          </p>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+            <li>
+              <strong>White papers.</strong> The Particle Network white paper
+              laid out the vision, the stack, and Universal Accounts: one
+              account, one balance, any chain.
+            </li>
+            <li>
+              <strong>One-pagers.</strong> Short briefs, like the one for the
+              Universal Accounts and UniversalX release, gave partners, KOLs,
+              and press the key features, the user flow, and how to talk
+              about them.
+            </li>
+            <li>
+              <strong>Decks.</strong> The same narrative, packaged for
+              investors and for integration partners.
+            </li>
+            <li>
+              <strong>Demos.</strong> Pioneer, the co-testnets, and early
+              UniversalX flows, like OpenSea becoming one more chain in the
+              same account, showed a unified balance working instead of
+              describing it.
+            </li>
+          </ul>
+          <p className="mt-6 text-lg leading-relaxed">
+            It worked in both rooms: 250 dApps committed to integrate
+            Universal Accounts, and the same story was behind the $25M raise.
+          </p>
+          <div className="mt-10">
+            <ArticleHead
+              href="https://whitepaper.particle.network/"
+              kicker="White paper"
+              title="Particle Network white paper"
+              dek="Powering chain abstraction through Universal Accounts."
+              thumb={`${img}/wp-have-vs-want.jpg`}
+              thumbAlt="The Web3 you have vs. the Web3 you want"
+              tone="paper"
+            />
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <figure className="sm:col-span-2">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <img
+                  src={`${img}/wp-have-vs-want.jpg`}
+                  alt="The Web3 you have vs. the Web3 you want"
+                  className="w-full"
+                />
+                <img
+                  src={`${img}/wp-dilemma-scalability.jpg`}
+                  alt="The dilemma of scalability"
+                  className="w-full"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                From the white paper: the Web3 you have vs. the Web3 you
+                want, and the dilemma of scalability.
+              </figcaption>
+            </figure>
+            <figure className="sm:col-span-2">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <img
+                  src={`${img}/wp-chain-abstraction-defined.png`}
+                  alt="Chain abstraction, defined"
+                  className="w-full"
+                />
+                <img
+                  src={`${img}/wp-universal-account.png`}
+                  alt="The Universal Account"
+                  className="w-full"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                Chain abstraction, defined, and the Universal Account.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -1290,7 +1362,7 @@ export function ChainAbstractionCase() {
         <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
           <ArticleHead
             href="https://blog.particle.network/many-blockchains-one-mission-introducing-the-chain-abstraction-coalition/"
-            kicker="Ecosystem · July 2024"
+            kicker="Ecosystem · 2024"
             title="The Chain Abstraction Coalition"
             dek="An ecosystem initiative. Sixty-plus networks."
             thumb={`${img}/coalition.png`}
@@ -1299,6 +1371,8 @@ export function ChainAbstractionCase() {
           <CoalitionGrid />
 
           <div className="mt-16 border-t border-white/15 pt-16">
+            <Subhead invert className="mt-0">The map</Subhead>
+            <div className="mt-8">
             <ArticleHead
               href="https://blog.particle.network/chain-abstraction-landscape-report/"
               kicker="Article · April 2024"
@@ -1307,6 +1381,7 @@ export function ChainAbstractionCase() {
               thumb={`${img}/landscape.jpg`}
               thumbAlt="Navigating the chain abstraction landscape"
             />
+            </div>
             <Body>
               <p className="mb-8 text-lg leading-relaxed">
                 Who was in which lane.
@@ -1328,20 +1403,11 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="aligning-the-team" n="07" title="Aligning the team">
-          <Placeholder>
-            How you worked with product, engineering, BD, and leadership
-            around this narrative.
-          </Placeholder>
-        </Chapter>
-      </section>
-      <section className="scroll-mt-24">
-        <Chapter id="launching" n="08" title="Launching">
+        <Chapter id="launching" n="07" title="Launching">
           <p className="mt-5 text-lg leading-relaxed">
-            The testnet was the preparation. Pioneer, the co-testnets, and
+            The testnet was the preparation: Pioneer, the co-testnets, and
             the people who sent, swapped, and held a unified balance while
-            the network was still in rehearsal, stay in Channels and
-            campaigns, under MVP / testnet.
+            the network was still in rehearsal.
           </p>
           <p className="mt-5 text-lg leading-relaxed">
             The launch was Universal Accounts on mainnet.
@@ -1391,8 +1457,7 @@ export function ChainAbstractionCase() {
             />
             <Body tone="paper">
               <p className="text-lg leading-relaxed">
-                One account. One balance. Any chain. What that account did in
-                the market is in Results.
+                One account. One balance. Any chain. Now, on mainnet.
               </p>
             </Body>
           </div>
@@ -1408,7 +1473,8 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="results" n="09" title="Results">
+        <Chapter id="results" n="08" title="Results">
+          <Subhead>The results</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             <strong>
               The narrative moved capital. Teams raised on chain abstraction.
@@ -1609,7 +1675,7 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="beyond-the-launch" n="10" title="Beyond the launch: 7702 and RWAs">
+        <Chapter id="beyond-the-launch" n="09" title="Beyond the launch: 7702 and RWAs">
           <p className="mt-5 text-lg leading-relaxed">
             The narrative did not stop at Pioneer. We kept publishing after
             the testnet, and the definition kept showing up in the market.
@@ -1670,12 +1736,7 @@ export function ChainAbstractionCase() {
         </div>
 
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
-          <Placeholder>
-            Confirm UA rollout across 500+ dApps. The live case already states
-            250 dApps committed and 90+ live, in Results.
-          </Placeholder>
-
-          <Subhead className="mt-14">Positioning for RWAs</Subhead>
+          <Subhead className="mt-0">Positioning for RWAs</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             The chain abstraction narrative also had a next chapter: position
             Particle for the wave of real-world assets and stablecoins coming
@@ -1704,49 +1765,6 @@ export function ChainAbstractionCase() {
               Episodes went out weekly on X and on Particle’s YouTube.
             </li>
           </ul>
-          <p className="mt-6 text-sm leading-relaxed text-muted">
-            Source: Particle Network,{" "}
-            <a
-              href="https://blog.particle.network/transcending-onchain-announcing-the-universal-layer-for-rwas-stablecoins-digital-assets/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              “Transcending Onchain,”
-            </a>{" "}
-            4 August 2025. Events and podcast launch:{" "}
-            <a
-              href="https://blog.particle.network/particle-network-recap-q3-2025/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              “Particle Network Recap: Q3, 2025,”
-            </a>{" "}
-            17 October 2025. Also:{" "}
-            <a
-              href="https://blog.particle.network/2025-review/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              “End of Year Update: Our 2025 In Review”
-            </a>
-            ;{" "}
-            <a
-              href="https://blog.particle.network/particle-network-october-november-recap/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              “Particle Network, October-November Recap”
-            </a>
-            . Portfolio:{" "}
-            <Link to="/studio" className="underline underline-offset-4">
-              Real-World Value
-            </Link>
-            .
-          </p>
           <Placeholder>
             Your exact role in the RWA positioning, beyond hosting Real-World
             Value and the Transcending onchain piece. Panels, the RWA
@@ -1791,7 +1809,7 @@ export function ChainAbstractionCase() {
         <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-10 px-5 sm:px-6">
           <ArticleHead
             href="https://7702collective.com/"
-            kicker="Initiative · April 2026"
+            kicker="Collective · April 2026"
             title="The 7702 Collective"
             dek="Co-founded with leading teams. EIP-7702, accounts people already have, infrastructure that consolidates."
             thumb="/images/cases/7702/collective.jpg"
