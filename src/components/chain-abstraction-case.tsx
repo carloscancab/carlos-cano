@@ -34,9 +34,99 @@ const toc = [
   { id: "beyond-the-launch", label: "Beyond the launch: 7702 and RWAs" },
 ] as const;
 
-function DarkBand({ children }: { children: ReactNode }) {
+
+const COALITION_MEMBER_IMAGES = new Set([
+  "arbitrum",
+  "avalanche",
+  "berachain",
+  "bnb",
+  "linea",
+  "polygon",
+  "base",
+  "sei",
+  "taiko",
+  "botanix",
+  "zircuit",
+]);
+
+const COALITION_MEMBERS: readonly {
+  slug: string;
+  name: string;
+  desc: string;
+  href: string;
+}[] = [
+  { slug: "arbitrum", name: "Arbitrum", desc: "Ethereum L2", href: "https://arbitrum.io" },
+  { slug: "avalanche", name: "Avalanche", desc: "L1 blockchain", href: "https://www.avax.network" },
+  { slug: "berachain", name: "Berachain", desc: "L1 blockchain", href: "https://www.berachain.com" },
+  { slug: "bnb", name: "BNB Chain", desc: "L1 blockchain", href: "https://www.bnbchain.org" },
+  { slug: "linea", name: "Linea", desc: "zkEVM L2", href: "https://linea.build" },
+  { slug: "polygon", name: "Polygon", desc: "Ethereum scaling", href: "https://polygon.technology" },
+  { slug: "base", name: "Base", desc: "Ethereum L2", href: "https://base.org" },
+  { slug: "sei", name: "Sei", desc: "EVM-Cosmos", href: "https://www.sei.io" },
+  { slug: "taiko", name: "Taiko", desc: "Based rollup", href: "https://taiko.xyz" },
+  { slug: "botanix", name: "Botanix", desc: "Bitcoin L2", href: "https://botanixlabs.xyz" },
+  { slug: "zircuit", name: "Zircuit", desc: "Ethereum L2", href: "https://www.zircuit.com" },
+  { slug: "kakarot", name: "Kakarot", desc: "zkEVM", href: "https://www.kakarot.org" },
+  { slug: "dodochain", name: "DODOchain", desc: "Arbitrum Orbit", href: "https://dodochain.com" },
+  { slug: "duckchain", name: "DuckChain", desc: "Arbitrum Orbit", href: "https://duckchain.io" },
+  { slug: "merlin", name: "Merlin Chain", desc: "Coalition member", href: "https://merlinchain.io" },
+  { slug: "manta", name: "Manta Network", desc: "Coalition member", href: "https://manta.network" },
+];
+
+function CoalitionGrid() {
+  return (
+    <div className="mt-10">
+      <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
+        Members
+      </p>
+      <p className="mt-3 max-w-2xl text-base leading-relaxed opacity-80">
+        Sixty-plus networks signed on. These are the ones Particle named in
+        public, including on the Coalition announcement.
+      </p>
+      <ul className="mt-5 grid grid-cols-2 gap-px bg-white/15 sm:grid-cols-4">
+        {COALITION_MEMBERS.map((m) => (
+          <li key={m.slug} className="bg-invert">
+            <a
+              href={m.href}
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-col items-center gap-2 px-3 py-5 text-center hover:bg-white/5"
+            >
+              {COALITION_MEMBER_IMAGES.has(m.slug) ? (
+                <img
+                  src={`/images/cases/coalition/members/${m.slug}.png`}
+                  alt=""
+                  className="size-12 rounded-full bg-white object-cover"
+                />
+              ) : (
+                <span className="flex size-12 items-center justify-center rounded-full bg-white text-sm font-medium text-invert">
+                  {m.name.charAt(0)}
+                </span>
+              )}
+              <span className="block w-full truncate text-sm font-medium">
+                {m.name}
+              </span>
+              <span className="block w-full truncate text-xs opacity-55">
+                {m.desc}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function DarkBand({
+  children,
+  header,
+}: {
+  children: ReactNode;
+  header?: ReactNode;
+}) {
   return (
     <section className="mt-14 bg-invert py-16 text-invert-fg sm:py-20">
+      {header}
       <div className="mx-auto max-w-3xl px-5 sm:px-6">{children}</div>
     </section>
   );
@@ -47,15 +137,31 @@ function Chapter({
   n,
   title,
   children,
+  invert = false,
 }: {
   id: string;
   n: string;
   title: string;
   children?: ReactNode;
+  invert?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
-      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">{n}</p>
+    <div
+      className={
+        invert
+          ? "mx-auto max-w-2xl px-5 sm:px-6"
+          : "mx-auto max-w-2xl px-5 pt-20 sm:px-6"
+      }
+    >
+      <p
+        className={
+          invert
+            ? "text-sm font-medium tracking-[0.16em] uppercase opacity-90"
+            : "text-sm font-medium tracking-[0.16em] text-fg uppercase"
+        }
+      >
+        {n}
+      </p>
       <h2
         id={id}
         className="mt-3 scroll-mt-28 font-display text-3xl sm:text-4xl"
@@ -96,15 +202,17 @@ function Subhead({
   children,
   className = "mt-10",
   id,
+  invert = false,
 }: {
   children: ReactNode;
   className?: string;
   id?: string;
+  invert?: boolean;
 }) {
   return (
     <h3
       id={id}
-      className={`scroll-mt-28 text-sm font-medium tracking-[0.16em] text-fg uppercase ${className}`.trim()}
+      className={`scroll-mt-28 text-sm font-medium tracking-[0.16em] uppercase ${invert ? "opacity-90" : "text-fg"} ${className}`.trim()}
     >
       {children}
     </h3>
@@ -551,12 +659,19 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="positioning" n="04" title="The positioning" />
-
-        <DarkBand>
+        <DarkBand
+          header={
+            <Chapter
+              invert
+              id="positioning"
+              n="04"
+              title="The positioning"
+            />
+          }
+        >
         <p
           id="positioning-problem"
-          className="scroll-mt-28 text-sm font-medium tracking-[0.16em] uppercase opacity-90"
+          className="mt-12 scroll-mt-28 text-sm font-medium tracking-[0.16em] uppercase opacity-90"
         >
           Step 1 · Defining the problem in public
         </p>
@@ -682,6 +797,17 @@ export function ChainAbstractionCase() {
                 Chain abstraction: a user experience exempt from the manual
                 processes required to interact with multiple chains.
               </p>
+              <figure className="mt-10">
+                <img
+                  src={`${img}/paradigms-evolution.png`}
+                  alt="Blockchain Paradigms: Evolution. Monolithic, modular, abstracted."
+                  className="w-full"
+                />
+                <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                  Blockchain Paradigms: Evolution. Monolithic, modular,
+                  abstracted.
+                </figcaption>
+              </figure>
             </Body>
           </div>
 
@@ -778,14 +904,15 @@ export function ChainAbstractionCase() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="positioning-product" className="mt-0">
-            Step 3 · Universal Accounts
-          </Subhead>
-        </div>
-
-        <div className="mt-12 bg-invert py-16 text-invert-fg sm:py-20">
-        <p className="px-3 text-center text-sm font-medium tracking-[0.2em] uppercase opacity-90">
+        <div className="mt-14 bg-invert py-16 text-invert-fg sm:py-20">
+        <Subhead
+          id="positioning-product"
+          invert
+          className="mx-auto mt-0 max-w-2xl px-5 text-left sm:px-6"
+        >
+          Step 3 · Universal Accounts
+        </Subhead>
+        <p className="mt-12 px-3 text-center text-sm font-medium tracking-[0.2em] uppercase opacity-90">
           Enter Universal Accounts
         </p>
         <p className="mt-5 px-3 text-center font-display text-[clamp(1.05rem,4.1vw,3.35rem)] italic font-bold leading-none tracking-tight whitespace-nowrap">
@@ -916,10 +1043,8 @@ export function ChainAbstractionCase() {
         <Chapter id="channels" n="05" title="Channels and campaigns">
           <Subhead>What worked</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The events, rooms, and Spaces that carried the narrative stay in
-            Partners, inside The coalition, unsplit. This section is the
-            takeaway: which of those channels actually moved the narrative,
-            and why.
+            This section is the takeaway: which of those channels actually
+            moved the narrative, and why.
           </p>
           <p className="mt-8 text-lg leading-relaxed">
             The channels were informed by what is common in Web3:
@@ -1007,8 +1132,34 @@ export function ChainAbstractionCase() {
             TOKEN2049, Abstract Coffee, and the chain-abstracted future panel
             were the rooms where the problem was said out loud, alongside
             stages and Spaces. A definition on a blog does not move an
-            industry. Those rooms, with their photos, stay in Partners.
+            industry.
           </p>
+          </div>
+          <div className="mx-auto mt-8 max-w-3xl px-5 sm:px-6">
+            <Carousel>
+              <Slide
+                src={`${img}/ethseoul.jpg`}
+                alt="Particle at ETH Seoul"
+                caption="ETH Seoul · Hong Kong · April 2024"
+              />
+              <Slide
+                src={`${img}/abstract-summit.jpg`}
+                alt="Abstract Summit"
+                caption="Abstract Summit · TOKEN2049"
+              />
+              <Slide
+                src={`${img}/abstract-coffee.jpg`}
+                alt="Abstract Coffee"
+                caption="Abstract Coffee · pay from any chain"
+              />
+              <Slide
+                src={`${img}/cha-panel.jpg`}
+                alt="Chain-abstracted future panel"
+                caption="Chain-abstracted future panel"
+              />
+            </Carousel>
+          </div>
+          <div className="mx-auto max-w-2xl px-5 sm:px-6">
           <p className="mt-5 text-lg leading-relaxed">
             The echo, the proof the channels reached past our own audience,
             is in Results.
@@ -1108,98 +1259,71 @@ export function ChainAbstractionCase() {
         </div>
       </section>
 
-      <section className="scroll-mt-24">
-        <Chapter id="partners" n="06" title="Partners">
-          <Subhead>The coalition</Subhead>
+      <section className="scroll-mt-24 mt-14 bg-invert py-16 text-invert-fg sm:py-20">
+        <Chapter invert id="partners" n="06" title="Partners">
+          <Subhead invert>The coalition</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            A definition on a blog does not move an industry. People have to
-            say the problem out loud: on stages, in rooms, on Spaces.
-            Fragmentation is the tax. Chain abstraction is the destination.
+            We did not treat chain abstraction as something any one
+            organization could own. It was a user experience, and it could
+            only be achieved through collaboration: L1s and L2s, each with
+            its own vision, committed to a better experience for developers
+            and users.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            The Chain Abstraction Coalition was that collaboration.
+            Sixty-plus networks signed on. By joining, those ecosystems put
+            their name on the same problem and the same destination: a Web3
+            that was not fragmented by default.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            The first work of the Coalition was Co-Testnets: integrations of
+            Universal Accounts on Particle Pioneer, so people in those
+            ecosystems could send, swap, and hold a unified balance, and pay
+            gas in any token, while the network was still in rehearsal. Four
+            waves of Co-Testnets reached 11 Coalition members, including
+            Arbitrum, Base, Berachain, and Taiko.
           </p>
         </Chapter>
-      </section>
 
-      <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/many-blockchains-one-mission-introducing-the-chain-abstraction-coalition/"
-          kicker="Ecosystem · 2024"
-          title="The Chain Abstraction Coalition"
-          dek="An ecosystem initiative. Sixty-plus networks."
-          thumb={`${img}/coalition.png`}
-          thumbAlt="Introducing the Chain Abstraction Coalition"
-        />
-        <Body>
-          <p className="text-lg leading-relaxed">
-            The Coalition was how we expanded the ecosystem. Sixty-plus
-            networks signed on.
-          </p>
+        <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
+          <ArticleHead
+            href="https://blog.particle.network/many-blockchains-one-mission-introducing-the-chain-abstraction-coalition/"
+            kicker="Ecosystem · July 2024"
+            title="The Chain Abstraction Coalition"
+            dek="An ecosystem initiative. Sixty-plus networks."
+            thumb={`${img}/coalition.png`}
+            thumbAlt="Introducing the Chain Abstraction Coalition"
+          />
+          <CoalitionGrid />
 
-          <p className="mt-10 text-sm font-medium tracking-[0.16em] uppercase opacity-90">
-            The rooms
-          </p>
-          <div className="mt-5">
-            <Carousel>
-              <Slide
-                src={`${img}/ethseoul.jpg`}
-                alt="Particle at ETH Seoul"
-                caption="ETH Seoul · Hong Kong · April 2024"
-              />
-              <Slide
-                src={`${img}/abstract-summit.jpg`}
-                alt="Abstract Summit"
-                caption="Abstract Summit · TOKEN2049"
-              />
-              <Slide
-                src={`${img}/abstract-coffee.jpg`}
-                alt="Abstract Coffee"
-                caption="Abstract Coffee · pay from any chain"
-              />
-              <Slide
-                src={`${img}/cha-panel.jpg`}
-                alt="Chain-abstracted future panel"
-                caption="Chain-abstracted future panel"
-              />
-            </Carousel>
+          <div className="mt-16 border-t border-white/15 pt-16">
+            <ArticleHead
+              href="https://blog.particle.network/chain-abstraction-landscape-report/"
+              kicker="Article · April 2024"
+              title="Mapping the territory"
+              dek="A map of projects working on chain abstraction."
+              thumb={`${img}/landscape.jpg`}
+              thumbAlt="Navigating the chain abstraction landscape"
+            />
+            <Body>
+              <p className="mb-8 text-lg leading-relaxed">
+                Who was in which lane.
+              </p>
+              <Territory />
+              <figure className="mt-10">
+                <img
+                  src={`${img}/landscape-map.png`}
+                  alt="Chain abstraction landscape: comprehensive, orchestration, and foundational approaches"
+                  className="w-full"
+                />
+                <figcaption className="mt-3 text-base leading-relaxed opacity-70">
+                  Comprehensive, orchestration, and foundational approaches.
+                </figcaption>
+              </figure>
+            </Body>
           </div>
-          <figure className="mt-10">
-            <img
-              src={`${img}/coalition-wall.png`}
-              alt="Chain Abstraction Coalition partners"
-              className="w-full"
-            />
-            <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-              Coalition member networks.
-            </figcaption>
-          </figure>
-        </Body>
-      </DarkBand>
-
-      <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/chain-abstraction-landscape-report/"
-          kicker="Article · April 2024"
-          title="Mapping the territory"
-          dek="A map of projects working on chain abstraction."
-          thumb={`${img}/landscape.jpg`}
-          thumbAlt="Navigating the chain abstraction landscape"
-        />
-        <Body>
-          <p className="mb-8 text-lg leading-relaxed">
-            Who was in which lane.
-          </p>
-          <Territory />
-          <figure className="mt-10">
-            <img
-              src={`${img}/landscape-map.png`}
-              alt="Chain abstraction landscape: comprehensive, orchestration, and foundational approaches"
-              className="w-full"
-            />
-            <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-              Comprehensive, orchestration, and foundational approaches.
-            </figcaption>
-          </figure>
-        </Body>
-      </DarkBand>
+        </div>
+      </section>
 
       <section className="scroll-mt-24">
         <Chapter id="aligning-the-team" n="07" title="Aligning the team">
@@ -1231,21 +1355,19 @@ export function ChainAbstractionCase() {
             balance, send, receive, and convert, and gas paid in whatever the
             user already held.
           </p>
-        </Chapter>
+          <div className="mt-10">
+            <ArticleHead
+              href="https://blog.particle.network/universal-accounts-are-going-live/"
+              kicker="Article · September 2024"
+              title="Universal Accounts Are Going Live"
+              dek="The mainnet release, in two stages: Early Access and Public Beta."
+              thumb={`${img}/ua-going-live.png`}
+              thumbAlt="Universal Accounts Are Going Live"
+              tone="paper"
+            />
+          </div>
 
-      <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/universal-accounts-are-going-live/"
-          kicker="Article · September 2024"
-          title="Universal Accounts Are Going Live"
-          dek="The mainnet release, in two stages: Early Access and Public Beta."
-          thumb={`${img}/ua-going-live.png`}
-          thumbAlt="Universal Accounts Are Going Live"
-        />
-      </DarkBand>
-
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead className="mt-0">Universal Accounts on mainnet</Subhead>
+          <Subhead>Universal Accounts on mainnet</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             On 3 December 2024 we debuted Universal Accounts on mainnet
             through UniversalX, the first chain-agnostic, non-custodial
@@ -1255,26 +1377,24 @@ export function ChainAbstractionCase() {
             Accounts for the first time.” The Universal SDK would follow, so
             other teams could integrate the same accounts.
           </p>
-        </div>
+          <div className="mt-10">
+            <ArticleHead
+              href="https://blog.particle.network/universalx/"
+              kicker="Article · December 2024"
+              title="UniversalX: The First Chain-Agnostic Trading Platform"
+              dek="Universal Accounts on mainnet, via the first chain-abstracted app."
+              thumb={`${img}/universalx-launch.png`}
+              thumbAlt="UniversalX: The First Chain-Agnostic Trading Platform"
+              tone="paper"
+            />
+            <Body tone="paper">
+              <p className="text-lg leading-relaxed">
+                One account. One balance. Any chain. What that account did in
+                the market is in Results.
+              </p>
+            </Body>
+          </div>
 
-      <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/universalx/"
-          kicker="Article · December 2024"
-          title="UniversalX: The First Chain-Agnostic Trading Platform"
-          dek="Universal Accounts on mainnet, via the first chain-abstracted app."
-          thumb={`${img}/universalx-launch.png`}
-          thumbAlt="UniversalX: The First Chain-Agnostic Trading Platform"
-        />
-        <Body>
-          <p className="text-lg leading-relaxed">
-            One account. One balance. Any chain. What that account did in
-            the market is in Results.
-          </p>
-        </Body>
-      </DarkBand>
-
-        <div className="mx-auto max-w-2xl px-5 sm:px-6">
           <Placeholder label="Draft">
             <p>
               Your exact role in the launch, beyond the public announcements
@@ -1282,7 +1402,7 @@ export function ChainAbstractionCase() {
               named.
             </p>
           </Placeholder>
-        </div>
+        </Chapter>
       </section>
 
       <section className="scroll-mt-24">
@@ -1502,6 +1622,8 @@ export function ChainAbstractionCase() {
             dek="What shipped, and what didn’t, a year later."
             thumb={`${img}/frag-hero.jpg`}
             thumbAlt="Is chain abstraction still relevant in 2025?"
+          
+            tone="paper"
           />
           <ArticleHead
             href="https://blog.particle.network/web3-fragmentation-report-2025/"
@@ -1510,6 +1632,8 @@ export function ChainAbstractionCase() {
             dek="TVL, users, and fragmentation a year later. New numbers."
             thumb="/images/og/frag2.png"
             thumbAlt="Web3 fragmentation report, volume 2"
+          
+            tone="paper"
           />
           <ArticleHead
             href="https://blog.particle.network/transcending-onchain-announcing-the-universal-layer-for-rwas-stablecoins-digital-assets/"
@@ -1518,6 +1642,8 @@ export function ChainAbstractionCase() {
             dek="A universal layer for RWAs, stablecoins, and digital assets. Retail-ready, still non-custodial."
             thumb={`${img}/ua-hero.png`}
             thumbAlt="Transcending onchain"
+          
+            tone="paper"
           />
           <ArticleHead
             href="https://blog.particle.network/the-particle-chain-is-launching-on-avalanche/"
@@ -1526,6 +1652,8 @@ export function ChainAbstractionCase() {
             dek="The coordination layer under Universal Accounts, launching as an Avalanche L1."
             thumb="/images/og/particle-avax.png"
             thumbAlt="The Particle Chain, on Avalanche"
+          
+            tone="paper"
           />
           <ArticleHead
             href="https://blog.particle.network/2025-review/"
@@ -1534,6 +1662,8 @@ export function ChainAbstractionCase() {
             dek="UniversalX, the SDK, the TGE, the Avalanche L1."
             thumb="/images/og/2025-review.jpg"
             thumbAlt="2025 in review"
+          
+            tone="paper"
           />
         </div>
 
@@ -1640,6 +1770,8 @@ export function ChainAbstractionCase() {
             dek="Any existing account, upgraded in place. Privy, Dynamic, Magic. No migration."
             thumb="/images/cases/7702/video.jpg"
             thumbAlt="EIP-7702: Supercharging Universal Accounts"
+          
+            tone="paper"
           />
         </div>
 
@@ -1662,6 +1794,8 @@ export function ChainAbstractionCase() {
             dek="Co-founded with leading teams. EIP-7702, accounts people already have, infrastructure that consolidates."
             thumb="/images/cases/7702/collective.jpg"
             thumbAlt="The 7702 Collective"
+          
+            tone="paper"
           />
           <ArticleHead
             href="https://7702collective.com/report.html"
@@ -1670,6 +1804,8 @@ export function ChainAbstractionCase() {
             dek="The Collective’s first report. Infrastructure that is actually shipping."
             thumb="/images/cases/7702/collective.jpg"
             thumbAlt="The State of Crypto Innovation"
+          
+            tone="paper"
           />
         </div>
 
