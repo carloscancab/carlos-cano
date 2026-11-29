@@ -9,10 +9,9 @@ const toc = [
   { id: "opportunity", label: "The opportunity" },
   { id: "strategy", label: "Our strategy" },
   { id: "positioning", label: "The positioning" },
-  { id: "aligning-the-team", label: "Aligning the team" },
-  { id: "content-strategy", label: "Content strategy" },
-  { id: "partners", label: "Partners" },
   { id: "channels", label: "Channels and campaigns" },
+  { id: "partners", label: "Partners" },
+  { id: "aligning-the-team", label: "Aligning the team" },
   { id: "launching", label: "Launching" },
   { id: "results", label: "Results" },
   { id: "beyond-the-launch", label: "Beyond the launch: 7702 and RWAs" },
@@ -35,7 +34,7 @@ function Chapter({
   id: string;
   n: string;
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
@@ -62,6 +61,22 @@ function Placeholder({ children }: { children: ReactNode }) {
         {children}
       </p>
     </aside>
+  );
+}
+
+function Subhead({
+  children,
+  className = "mt-10",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <h3
+      className={`text-sm tracking-[0.16em] text-faint uppercase ${className}`.trim()}
+    >
+      {children}
+    </h3>
   );
 }
 
@@ -203,9 +218,7 @@ export function ChainAbstractionCase() {
 
       <section className="scroll-mt-24">
         <Chapter id="context" n="01" title="Context">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            Where we started
-          </h3>
+          <Subhead>Where we started</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             From day one, Particle Network did one thing: try to make Web3 as
             friendly as an app.
@@ -302,16 +315,14 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="opportunity" n="02" title="The opportunity">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            The problem (or opportunity!)
-          </h3>
-        </Chapter>
+        <Chapter id="opportunity" n="02" title="The opportunity" />
 
-        <blockquote className="mx-auto mt-12 max-w-3xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
-          We had solved onboarding. The problem now was that every user base
-          was disconnected.
-        </blockquote>
+        <aside className="mx-auto mt-12 flex max-w-xl items-center bg-invert px-8 py-12 text-invert-fg sm:min-h-[22rem] sm:px-12 sm:py-16">
+          <p className="font-display text-2xl leading-snug sm:text-3xl">
+            We had solved onboarding. The problem now was that every user base
+            was disconnected.
+          </p>
+        </aside>
 
         <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
@@ -326,44 +337,51 @@ export function ChainAbstractionCase() {
             their money.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            We saw a clear opportunity. At the same time, we had to make a
-            transition: position a product to raise funds, rebrand the company,
-            and try to solve a huge problem for Web3. It was an extremely
-            complicated operation.
+            For us, it meant something more important: We were in a unique
+            position to use our existing infrastructure, technical knowledge,
+            and brand to solve a growing Web3 problem in a way no one could.
           </p>
-        </div>
+          <p className="mt-4 text-lg leading-relaxed">
+            We could realize Particle’s vision across the entire ecosystem, at
+            massive scale.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            However, if we were going to do this, we had to make a transition:
+            re-position our entire brand, raise funds, build the solutions so
+            that users could stop suffering from fragmentation behind the
+            scenes, and gain notoriety along the way.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            It was an extremely complicated operation. But the opportunity was
+            too big to pass on.
+          </p>
 
-        <blockquote className="mx-auto mt-12 max-w-3xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
-          And certainly, The UX Company had to find a way to solve it.
-        </blockquote>
-
-        <div className="mx-auto max-w-2xl px-5 sm:px-6">
-          <h3 className="mt-14 font-display text-2xl sm:text-3xl">Our goal</h3>
+          <Subhead className="mt-14">Our goals</Subhead>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
             <li>
-              The opportunity for whoever solved this problem was gigantic.
+              Capture this market using our experience and knowledge of wallet
+              infrastructure and account abstraction.
             </li>
             <li>
-              Particle had bigger ambitions. We wanted to capture this market
-              using our experience and knowledge of wallet infrastructure and
-              account abstraction.
+              Realize Particle’s vision across the entire ecosystem, at massive
+              scale.
             </li>
             <li>
-              It was a problem that truly needed a solution, and an
-              opportunity for whoever was willing to deliver it.
+              Reposition and rebrand the company, and raise the funds to build
+              the product.
             </li>
             <li>
-              At the same time, we had to reposition and rebrand the company,
-              and raise funds to build the product. It was an extremely
-              complicated operation.
+              Build the solutions so that users could stop suffering from
+              fragmentation behind the scenes, and gain notoriety along the
+              way.
             </li>
           </ul>
 
-          <div className="mt-10 flex items-start gap-4 border border-rule bg-surface p-5 sm:gap-5 sm:p-6">
+          <div className="mt-10 flex items-center gap-5 border border-rule bg-surface p-5 sm:p-6">
             <img
               src="/images/portrait.jpg"
               alt="Carlos Cano"
-              className="h-20 w-14 shrink-0 object-cover"
+              className="h-20 w-20 shrink-0 rounded-full object-cover object-[center_20%]"
             />
             <div className="min-w-0">
               <p className="text-sm tracking-[0.16em] text-faint uppercase">
@@ -371,8 +389,10 @@ export function ChainAbstractionCase() {
               </p>
               <p className="mt-2 text-base leading-relaxed">
                 Senior Product Marketing Manager at Particle Network. I owned
-                brand, GTM, and the chain abstraction narrative. The work that
-                follows in this case was mine to lead, and my responsibility.
+                brand, GTM, and the chain abstraction narrative, including
+                enablement for fundraising and partnerships. I was in every
+                operation, not at the head of a department: outside this, a
+                one-man team.
               </p>
             </div>
           </div>
@@ -387,26 +407,35 @@ export function ChainAbstractionCase() {
               {
                 n: "01",
                 title: "Define the problem in public",
-                dek: "Make it obvious.",
+                dek: "Make it obvious. Name the fragmentation, publish it, and give the industry something it could not ignore.",
               },
               {
                 n: "02",
-                title:
-                  "Build a place in the ecosystem where we were the leaders.",
+                title: "Position a solution that was viable for us.",
+                dek: "A product we could actually ship, from the wallet infrastructure and account abstraction we already had.",
               },
               {
                 n: "03",
-                title: "Position a solution that was viable for us.",
+                title:
+                  "Build a place in the ecosystem where we were the leaders.",
+                dek: "A home for the category: the map, the coalition, the rooms, so the conversation happened in a place we led.",
               },
               {
                 n: "04",
-                title:
-                  "Raise funds with that solution, so we could build it.",
+                title: "Create the hype.",
+                dek: "Once the problem was obvious, the solution was on the table, and we had a place in the ecosystem, we used that attention.",
               },
               {
                 n: "05",
                 title:
-                  "Use the hype we had created to launch, and to launch our token.",
+                  "Raise funds with that solution, so we could build it.",
+                dek: "The narrative and the solution were what we took to raise, so we could actually build what we had positioned.",
+              },
+              {
+                n: "06",
+                title:
+                  "Launch our token, because the system we had in mind needed it.",
+                dek: "The token was not an add-on of the hype. The system we had in mind needed it, and we used the moment to launch.",
               },
             ].map((step) => (
               <li
@@ -420,8 +449,10 @@ export function ChainAbstractionCase() {
                   <p className="font-display text-xl leading-snug">
                     {step.title}
                   </p>
-                  {"dek" in step && step.dek ? (
-                    <p className="mt-1 text-base text-muted">{step.dek}</p>
+                  {step.dek ? (
+                    <p className="mt-1 text-base leading-relaxed text-muted">
+                      {step.dek}
+                    </p>
                   ) : null}
                 </div>
               </li>
@@ -431,17 +462,15 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="positioning" n="04" title="The positioning">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            Defining the problem in public
-          </h3>
-        </Chapter>
-      </section>
+        <Chapter id="positioning" n="04" title="The positioning" />
 
-      <DarkBand>
-        <h2 className="font-display text-3xl leading-[1.2] sm:text-4xl">
+        <DarkBand>
+        <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+          Step 1 · Defining the problem in public
+        </p>
+        <p className="mt-4 font-display text-2xl leading-snug sm:text-3xl">
           So we began defining the problem. And ringing the alarm.
-        </h2>
+        </p>
         <div className="mt-10">
           <ArticleHead
             href="https://blog.particle.network/quantifying-the-impact-of-chain-abstraction-exposing-web3s-inefficiencies/"
@@ -532,13 +561,14 @@ export function ChainAbstractionCase() {
             they already know.
           </p>
         </Body>
-      </DarkBand>
+        </DarkBand>
 
-      <section className="scroll-mt-24">
-        <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
-          <h3 className="font-display text-2xl sm:text-3xl">
-            Branding the solution
-          </h3>
+        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
+            The report made the problem public, and obvious. What followed was
+            the product: a solution we could actually ship.
+          </p>
+          <Subhead>Step 2 · Branding the solution</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             We knew what our product needed to do to be a true solution:
           </p>
@@ -560,9 +590,8 @@ export function ChainAbstractionCase() {
             </li>
           </ul>
         </div>
-      </section>
 
-      <section className="mt-14 bg-invert py-16 text-invert-fg sm:py-20">
+        <div className="mt-12 bg-invert py-16 text-invert-fg sm:py-20">
         <p className="px-3 text-center text-sm tracking-[0.2em] uppercase opacity-60">
           Enter Universal Accounts
         </p>
@@ -686,11 +715,10 @@ export function ChainAbstractionCase() {
           </figure>
         </Body>
         </div>
-      </section>
+        </div>
 
-      <section className="scroll-mt-24">
-        <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
-          <h3 className="font-display text-2xl sm:text-3xl">The name</h3>
+        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <Subhead className="mt-0">Step 3 · The name</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Once the tax had a name, the destination needed one too. We
             published a definition. “Omnichain smart accounts” is a spec.
@@ -698,9 +726,8 @@ export function ChainAbstractionCase() {
             outcome, not our stack.
           </p>
         </div>
-      </section>
 
-      <DarkBand>
+        <DarkBand>
         <ArticleHead
           href="https://blog.particle.network/what-is-chain-abstraction-a-formal-definition/"
           kicker="Article · June 2024"
@@ -715,11 +742,10 @@ export function ChainAbstractionCase() {
             processes required to interact with multiple chains.
           </p>
         </Body>
-      </DarkBand>
+        </DarkBand>
 
-      <section className="scroll-mt-24">
-        <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
-          <h3 className="font-display text-2xl sm:text-3xl">The edges</h3>
+        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <Subhead className="mt-0">Step 4 · The edges</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Next: what the category is. Three levels: blockchain, account,
             application. We took account-level on purpose. We already lived
@@ -727,9 +753,8 @@ export function ChainAbstractionCase() {
             happens.
           </p>
         </div>
-      </section>
 
-      <DarkBand>
+        <DarkBand>
         <ArticleHead
           href="https://blog.particle.network/chain-abstraction-levels-user-experience/"
           kicker="Article · May 2024"
@@ -782,26 +807,31 @@ export function ChainAbstractionCase() {
             </figure>
           </div>
         </Body>
-      </DarkBand>
-
-      <section className="scroll-mt-24">
-        <Chapter id="aligning-the-team" n="05" title="Aligning the team">
-          <Placeholder>
-            How you worked with product, engineering, BD, and leadership
-            around this narrative.
-          </Placeholder>
-        </Chapter>
+        </DarkBand>
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="content-strategy" n="06" title="Content strategy">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">The map</h3>
+        <Chapter id="channels" n="05" title="Channels and campaigns">
+          <Subhead>What worked</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The events, rooms, and Spaces that carried the narrative stay in
+            Partners, inside The coalition, unsplit. This section is the
+            takeaway: which of those channels actually moved the narrative,
+            and why.
+          </p>
+        </Chapter>
+
+        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
+            The campaigns were only as strong as the work we could put in
+            front of people. That started with the content strategy.
+          </p>
+          <Subhead>Content strategy · The map</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             We mapped which projects mattered most to rally behind the
             cause: who could play, and how.
           </p>
-        </Chapter>
-      </section>
+        </div>
 
       <DarkBand>
         <ArticleHead
@@ -830,11 +860,52 @@ export function ChainAbstractionCase() {
         </Body>
       </DarkBand>
 
+        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <Subhead>Events and rooms</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            ETH Seoul in Hong Kong in April 2024, the Abstract Summit at
+            TOKEN2049, Abstract Coffee, and the chain-abstracted future panel
+            were the rooms where the problem was said out loud, alongside
+            stages and Spaces. A definition on a blog does not move an
+            industry. Those rooms, with their photos, stay in Partners.
+          </p>
+          <Subhead>The coalition as co-marketing</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The Coalition was how we expanded the ecosystem. Sixty-plus
+            networks signed on. That shared banner is what let other teams
+            stand in the category instead of watching it from a Particle
+            slide.
+          </p>
+          <Subhead>The echo</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The test was whether other people would say it. Polygon on the
+            AggLayer, NEAR and Illia Polosukhin, Arcana, and Messari’s Crypto
+            Theses 2025 treated chain abstraction as a category, not a
+            Particle product. Teams such as Mono, Tria, OneBalance, Arcana,
+            and Okto started shipping under the same phrasing: one account,
+            one balance, any chain. That echo is the proof the channels
+            reached past our own audience. The quotes and product shots stay
+            in Partners.
+          </p>
+          <Subhead>Content distribution</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The fragmentation report, the formal definition, the levels
+            piece, and the landscape map were the pieces we could take into
+            those rooms and leave in the feed. They named the tax and the
+            destination, and they showed who could stand in the category. The
+            articles themselves stay in The opportunity, The positioning,
+            and in the content strategy above.
+          </p>
+          <Placeholder>
+            Sales enablement. What materials you gave BD and sales to close
+            integrations.
+          </Placeholder>
+        </div>
+      </section>
+
       <section className="scroll-mt-24">
-        <Chapter id="partners" n="07" title="Partners">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            The coalition
-          </h3>
+        <Chapter id="partners" n="06" title="Partners">
+          <Subhead>The coalition</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             A definition on a blog does not move an industry. People have to
             say the problem out loud: on stages, in rooms, on Spaces.
@@ -899,7 +970,7 @@ export function ChainAbstractionCase() {
       </DarkBand>
 
       <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
-        <h3 className="font-display text-2xl sm:text-3xl">The echo</h3>
+        <Subhead className="mt-0">The echo</Subhead>
         <p className="mt-5 text-lg leading-relaxed">
           The test was whether other people would say it. If the work stayed
           in our deck, it was a campaign. If it showed up in someone else’s
@@ -976,67 +1047,16 @@ export function ChainAbstractionCase() {
       </div>
 
       <section className="scroll-mt-24">
-        <Chapter id="channels" n="08" title="Channels and campaigns">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            What worked
-          </h3>
-          <p className="mt-5 text-lg leading-relaxed">
-            The events, rooms, and Spaces that carried the narrative stay in
-            Partners, inside The coalition, unsplit. This section is the
-            takeaway: which of those channels actually moved the narrative,
-            and why.
-          </p>
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            Events and rooms
-          </h3>
-          <p className="mt-5 text-lg leading-relaxed">
-            ETH Seoul in Hong Kong in April 2024, the Abstract Summit at
-            TOKEN2049, Abstract Coffee, and the chain-abstracted future panel
-            were the rooms where the problem was said out loud, alongside
-            stages and Spaces. A definition on a blog does not move an
-            industry. Those rooms, with their photos, stay in Partners.
-          </p>
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            The coalition as co-marketing
-          </h3>
-          <p className="mt-5 text-lg leading-relaxed">
-            The Coalition was how we expanded the ecosystem. Sixty-plus
-            networks signed on. That shared banner is what let other teams
-            stand in the category instead of watching it from a Particle
-            slide.
-          </p>
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">The echo</h3>
-          <p className="mt-5 text-lg leading-relaxed">
-            The test was whether other people would say it. Polygon on the
-            AggLayer, NEAR and Illia Polosukhin, Arcana, and Messari’s Crypto
-            Theses 2025 treated chain abstraction as a category, not a
-            Particle product. Teams such as Mono, Tria, OneBalance, Arcana,
-            and Okto started shipping under the same phrasing: one account,
-            one balance, any chain. That echo is the proof the channels
-            reached past our own audience. The quotes and product shots stay
-            in Partners.
-          </p>
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            Content distribution
-          </h3>
-          <p className="mt-5 text-lg leading-relaxed">
-            The fragmentation report, the formal definition, the levels
-            piece, and the landscape map were the pieces we could take into
-            those rooms and leave in the feed. They named the tax and the
-            destination, and they showed who could stand in the category. The
-            articles themselves stay in The opportunity, Positioning, and
-            Content strategy.
-          </p>
+        <Chapter id="aligning-the-team" n="07" title="Aligning the team">
           <Placeholder>
-            Sales enablement. What materials you gave BD and sales to close
-            integrations.
+            How you worked with product, engineering, BD, and leadership
+            around this narrative.
           </Placeholder>
         </Chapter>
       </section>
-
       <section className="scroll-mt-24">
-        <Chapter id="launching" n="09" title="Launching">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">Pioneer</h3>
+        <Chapter id="launching" n="08" title="Launching">
+          <Subhead>Pioneer</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Pioneer was the testnet. Co-testnets with partners. People sent,
             swapped, and held a unified balance while the network was still
@@ -1068,10 +1088,7 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="results" n="10" title="Results">
-          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
-            The results
-          </h3>
+        <Chapter id="results" n="09" title="Results">
           <p className="mt-5 text-lg leading-relaxed">
             The narrative moved capital. Teams raised on chain abstraction.
             Analysts wrote it into the year ahead. We used it in public for
@@ -1182,7 +1199,7 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="beyond-the-launch" n="11" title="Beyond the launch: 7702 and RWAs">
+        <Chapter id="beyond-the-launch" n="10" title="Beyond the launch: 7702 and RWAs">
           <p className="mt-5 text-lg leading-relaxed">
             The narrative did not stop at Pioneer. We kept publishing after
             the testnet, and the definition kept showing up in the market.
@@ -1238,9 +1255,7 @@ export function ChainAbstractionCase() {
             250 dApps committed and 90+ live, in Results.
           </Placeholder>
 
-          <h3 className="mt-14 font-display text-2xl sm:text-3xl">
-            Positioning for RWAs
-          </h3>
+          <Subhead className="mt-14">Positioning for RWAs</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             The chain abstraction narrative also had a next chapter: position
             Particle for the wave of real-world assets and stablecoins coming
