@@ -26,46 +26,82 @@ const toc = [
   { id: "results", label: "Results" },
 ] as const;
 
+function Band({
+  children,
+  tone = "paper",
+}: {
+  children: ReactNode;
+  tone?: "paper" | "surface" | "invert";
+}) {
+  const cls =
+    tone === "invert"
+      ? "scroll-mt-24 bg-invert py-16 text-invert-fg sm:py-24"
+      : tone === "surface"
+        ? "scroll-mt-24 bg-surface py-16 text-fg sm:py-24"
+        : "scroll-mt-24 bg-bg py-16 text-fg sm:py-24";
+  return <section className={cls}>{children}</section>;
+}
+
 function Chapter({
   id,
   n,
   title,
   children,
+  invert = false,
 }: {
   id: string;
   n: string;
   title: string;
   children?: ReactNode;
+  invert?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
-      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+    <div
+      id={id}
+      className={
+        invert
+          ? "mx-auto max-w-3xl scroll-mt-28 px-5 sm:px-6"
+          : "mx-auto max-w-2xl scroll-mt-28 px-5 sm:px-6"
+      }
+    >
+      <p
+        className={
+          invert
+            ? "text-sm font-medium tracking-[0.16em] uppercase opacity-90"
+            : "text-sm font-medium tracking-[0.16em] text-fg uppercase"
+        }
+      >
         {n}
       </p>
-      <h2
-        id={id}
-        className="mt-3 scroll-mt-28 font-display text-3xl sm:text-4xl"
-      >
+      <h2 className="mt-3 font-display text-4xl leading-[1.15] sm:text-5xl">
         {title}
       </h2>
-      {children}
+      {children ? (
+        invert ? (
+          <div className="mt-10 max-w-2xl">{children}</div>
+        ) : (
+          <div className="mt-10">{children}</div>
+        )
+      ) : null}
     </div>
   );
 }
 
 function Subhead({
   children,
-  className = "mt-10",
+  className = "mt-14",
   id,
+  invert = false,
 }: {
   children: ReactNode;
   className?: string;
   id?: string;
+  invert?: boolean;
 }) {
   return (
     <h3
       id={id}
-      className={`scroll-mt-28 text-sm font-medium tracking-[0.16em] text-fg uppercase ${className}`.trim()}
+      className={`scroll-mt-28 text-sm font-medium tracking-[0.16em] uppercase ${invert ? "opacity-90" : "text-fg"} ${className}`.trim()}
     >
       {children}
     </h3>
@@ -79,6 +115,7 @@ function ArticleHead({
   dek,
   thumb,
   thumbAlt,
+  tone = "paper",
 }: {
   href: string;
   kicker: string;
@@ -86,7 +123,9 @@ function ArticleHead({
   dek: string;
   thumb: string;
   thumbAlt: string;
+  tone?: "paper" | "invert";
 }) {
+  const onPaper = tone === "paper";
   return (
     <a
       href={href}
@@ -100,21 +139,50 @@ function ArticleHead({
         className="aspect-[16/9] w-full shrink-0 object-cover sm:h-[4.75rem] sm:w-36 sm:aspect-auto"
       />
       <div className="min-w-0">
-        <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+        <p
+          className={
+            onPaper
+              ? "text-sm font-medium tracking-[0.16em] text-fg uppercase"
+              : "text-sm font-medium tracking-[0.16em] uppercase opacity-90"
+          }
+        >
           {kicker}
         </p>
         <h3 className="mt-1 font-display text-xl leading-snug group-hover:underline sm:text-2xl">
           {title}
         </h3>
-        <p className="mt-1.5 text-base leading-relaxed text-muted">{dek}</p>
+        <p
+          className={
+            onPaper
+              ? "mt-1.5 text-base leading-relaxed text-muted"
+              : "mt-1.5 text-base leading-relaxed opacity-80"
+          }
+        >
+          {dek}
+        </p>
       </div>
     </a>
   );
 }
 
-function Pull({ children }: { children: ReactNode }) {
+function Pull({
+  children,
+  tone = "invert",
+}: {
+  children: ReactNode;
+  tone?: "invert" | "on-invert";
+}) {
+  if (tone === "on-invert") {
+    return (
+      <aside className="mx-auto mt-14 flex max-w-xl items-center border border-white/20 px-8 py-12 sm:min-h-[16rem] sm:px-12 sm:py-16">
+        <p className="font-display text-2xl leading-[1.25] sm:text-3xl">
+          {children}
+        </p>
+      </aside>
+    );
+  }
   return (
-    <aside className="mx-auto mt-12 flex max-w-xl items-center bg-invert px-8 py-12 text-invert-fg sm:min-h-[16rem] sm:px-12 sm:py-16">
+    <aside className="mx-auto mt-14 flex max-w-xl items-center bg-invert px-8 py-12 text-invert-fg sm:min-h-[16rem] sm:px-12 sm:py-16">
       <p className="font-display text-2xl leading-[1.25] sm:text-3xl">
         {children}
       </p>
@@ -122,13 +190,37 @@ function Pull({ children }: { children: ReactNode }) {
   );
 }
 
-function Role({ children }: { children: ReactNode }) {
+function Campaign({
+  id,
+  n,
+  title,
+  tone = "paper",
+  children,
+}: {
+  id: string;
+  n: string;
+  title: string;
+  tone?: "paper" | "surface";
+  children: ReactNode;
+}) {
   return (
-    <div className="mt-10 border border-rule bg-surface p-5 sm:p-6">
-      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
-        My role
-      </p>
-      <p className="mt-2 text-lg leading-relaxed text-fg">{children}</p>
+    <div
+      id={id}
+      className={
+        tone === "surface"
+          ? "scroll-mt-28 bg-surface py-14 sm:py-20"
+          : "scroll-mt-28 bg-bg py-14 sm:py-20"
+      }
+    >
+      <div className="mx-auto max-w-2xl px-5 sm:px-6">
+        <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+          {n}
+        </p>
+        <h3 className="mt-3 font-display text-2xl leading-snug sm:text-3xl">
+          {title}
+        </h3>
+      </div>
+      {children}
     </div>
   );
 }
@@ -138,23 +230,31 @@ function Figure({
   alt,
   caption,
   wide = false,
+  invert = false,
 }: {
   src: string;
   alt: string;
   caption?: string;
   wide?: boolean;
+  invert?: boolean;
 }) {
   return (
     <figure
       className={
         wide
-          ? "mx-auto mt-10 max-w-3xl px-5 sm:px-6"
-          : "mt-10"
+          ? "mx-auto mt-12 max-w-3xl px-5 sm:px-6"
+          : "mt-12"
       }
     >
       <img src={src} alt={alt} className="w-full" />
       {caption ? (
-        <figcaption className="mt-3 text-base leading-relaxed text-muted">
+        <figcaption
+          className={
+            invert
+              ? "mt-3 text-base leading-relaxed opacity-70"
+              : "mt-3 text-base leading-relaxed text-muted"
+          }
+        >
           {caption}
         </figcaption>
       ) : null}
@@ -164,7 +264,7 @@ function Figure({
 
 function Pair({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto mt-8 max-w-3xl px-5 sm:px-6">
+    <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
       <Carousel>{children}</Carousel>
     </div>
   );
@@ -211,7 +311,7 @@ export function UniversalXCase() {
         </ol>
       </nav>
 
-      <section className="scroll-mt-24">
+      <Band>
         <Chapter id="context" n="01" title="Context">
           <Subhead>Where we started</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
@@ -309,15 +409,16 @@ export function UniversalXCase() {
           If chain abstraction is so revolutionary, why aren’t we the first
           to trust it with real money?
         </Pull>
-      </section>
+      </Band>
 
-      <section className="scroll-mt-24">
-        <Chapter id="problem" n="02" title="The problem we set out to solve" />
-        <Pull>
+      <Band tone="invert">
+        <Chapter invert id="problem" n="02" title="The problem we set out to solve" />
+        <Pull tone="on-invert">
           Traders were chasing tokens across chains, with a wallet for each
           one. We wanted every token in one place.
         </Pull>
-        <div className="mx-auto mt-12 max-w-2xl px-5 sm:px-6">
+        <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
           <p className="text-lg leading-relaxed">
             Picture the average memecoin trader at the end of 2024. A
             MetaMask. A Solana wallet. A CEX account used as a bridge. Three
@@ -341,8 +442,8 @@ export function UniversalXCase() {
             it could become a business.
           </p>
 
-          <Subhead>Our goals</Subhead>
-          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed text-fg">
+          <Subhead invert>Our goals</Subhead>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
             <li>
               Turn chain abstraction into a product people could open and
               trade with on day one, not an SDK for later.
@@ -385,10 +486,11 @@ export function UniversalXCase() {
               </p>
             </div>
           </div>
+          </div>
         </div>
-      </section>
+      </Band>
 
-      <section className="scroll-mt-24">
+      <Band>
         <Chapter id="positioning" n="03" title="Positioning">
           <Subhead>The bet</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
@@ -411,7 +513,7 @@ export function UniversalXCase() {
           </p>
         </Chapter>
 
-        <p className="mx-auto mt-12 max-w-2xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
+        <p className="mx-auto mt-16 max-w-2xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
           <strong>
             <em>Trade any token. On any chain. Never bridge again.</em>
           </strong>
@@ -482,11 +584,11 @@ export function UniversalXCase() {
             frame="chart"
           />
         </Pair>
-      </section>
+      </Band>
 
-      <section className="scroll-mt-24">
-        <Chapter id="channels" n="04" title="Channels and campaigns">
-          <Subhead>What worked</Subhead>
+      <Band tone="invert">
+        <Chapter invert id="channels" n="04" title="Channels and campaigns">
+          <Subhead invert>What worked</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             The room needed a reason to trade here. Traders do not switch
             terminals for a better architecture. They switch for speed, for
@@ -520,11 +622,17 @@ export function UniversalXCase() {
               chain, a launchpad, or a trader on the other side.
             </strong>
           </p>
+        </Chapter>
+      </Band>
 
-          <Subhead id="campaign-jackpot">
-            01 · Giveaways and Universal Jackpot
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign
+        id="campaign-jackpot"
+        n="01"
+        title="Giveaways and Universal Jackpot"
+        tone="paper"
+      >
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             We opened with the oldest move in the trenches: giving things
             away, onchain.
           </p>
@@ -545,7 +653,7 @@ export function UniversalXCase() {
             April, a Galxe quest paid $4,000 to 200 traders for a $10+ trade
             on any chain.
           </p>
-        </Chapter>
+        </div>
         <Pair>
           <Slide
             src={`${img}/campaign-xmas.jpg`}
@@ -572,12 +680,11 @@ export function UniversalXCase() {
             frame="chart"
           />
         </Pair>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-diamonds" className="mt-0">
-            02 · Diamonds
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign id="campaign-diamonds" n="02" title="Diamonds" tone="surface">
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             Particle had years of community behind it: The People’s
             Launchpad, Particle Pioneer, the Capybara NFTs. Diamonds pointed
             all of it at one place: the terminal.
@@ -621,12 +728,16 @@ export function UniversalXCase() {
             thumbAlt="Time to trade on UniversalX: Introducing Diamonds"
           />
         </div>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-trenches" className="mt-0">
-            03 · Getting the trenches paid
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign
+        id="campaign-trenches"
+        n="03"
+        title="Getting the trenches paid"
+        tone="paper"
+      >
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             When we asked traders what they liked about other platforms, the
             number one answer was speed, or the fact that a certain other
             platform paid them to trade. V3 answered both.
@@ -670,12 +781,11 @@ export function UniversalXCase() {
             thumbAlt="UniversalX V3"
           />
         </div>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-cabals" className="mt-0">
-            04 · Cabals
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign id="campaign-cabals" n="04" title="Cabals" tone="surface">
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             Trading as a team sport. Cabals let a group of friends trade
             together: the group’s combined volume and PnL push the whole
             Cabal up a weekly leaderboard, with higher trading rewards and a
@@ -716,12 +826,16 @@ export function UniversalXCase() {
             frame="chart"
           />
         </Pair>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-chains" className="mt-0">
-            05 · Every chain, a campaign
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign
+        id="campaign-chains"
+        n="05"
+        title="Every chain, a campaign"
+        tone="paper"
+      >
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             Each new chain was a launch with a partner that wanted it to
             succeed. The chain brought its community and its co-marketing;
             we brought a way to buy its tokens with anything, from anywhere.
@@ -842,18 +956,11 @@ export function UniversalXCase() {
             frame="chart"
           />
         </Pair>
-        <div className="mx-auto max-w-2xl px-5 sm:px-6">
-          <Role>
-            Closing partnerships with chains and launchpads was a core focus
-            of my scope.
-          </Role>
-        </div>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-bnb-week" className="mt-0">
-            06 · BNB Week
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign id="campaign-bnb-week" n="06" title="BNB Week" tone="surface">
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             <strong>BNB szn is here. Don’t fade it this time.</strong>
           </p>
           <p className="mt-4 text-lg leading-relaxed">
@@ -884,12 +991,16 @@ export function UniversalXCase() {
             thumbAlt="Particle Network Recap: Q3, 2025"
           />
         </div>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-launchpads" className="mt-0">
-            07 · Launchpads inside the terminal
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign
+        id="campaign-launchpads"
+        n="07"
+        title="Launchpads inside the terminal"
+        tone="paper"
+      >
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             Memecoins are born on launchpads. If a terminal didn’t have the
             launch, the trader went somewhere else. So launchpads became
             partners, and their tokens came inside the terminal.
@@ -960,12 +1071,16 @@ export function UniversalXCase() {
             frame="chart"
           />
         </Pair>
+      </Campaign>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead id="campaign-kols" className="mt-0">
-            08 · KOLs and high-volume traders
-          </Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
+      <Campaign
+        id="campaign-kols"
+        n="08"
+        title="KOLs and high-volume traders"
+        tone="surface"
+      >
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             Traders follow traders. The most effective channel was never our
             own account. It was the people whose calls the trenches already
             followed, and the ones who moved the most volume.
@@ -1020,29 +1135,29 @@ export function UniversalXCase() {
               </li>
             ))}
           </ol>
-          <Role>
-            I managed a network of 150+ KOLs and supervised the messaging
-            they used.
-          </Role>
         </div>
-      </section>
+      </Campaign>
 
-      <section className="scroll-mt-24">
-        <Chapter id="launching" n="05" title="Launching and iterating">
-          <p className="mt-5 text-lg leading-relaxed">
-            We launched simple on purpose, then let the traders tell us what
-            the desk needed. Four releases in fifteen months, each one built
-            on what the last one heard.
-          </p>
-          <Subhead>The launch · V1</Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
-            3 December 2024. UniversalX: the first chain-agnostic trading
-            platform. 100% non-custodial. Any token, any chain, no bridge.
-            You hit Buy. The rest is the product’s problem.
-          </p>
-        </Chapter>
-        <div className="mx-auto mt-10 max-w-3xl px-5 sm:px-6">
+      <Band tone="invert">
+        <Chapter invert id="launching" n="05" title="Launching and iterating" />
+        <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
+            <p className="text-lg leading-relaxed">
+              We launched simple on purpose, then let the traders tell us what
+              the desk needed. Four releases in fifteen months, each one built
+              on what the last one heard.
+            </p>
+            <Subhead invert>The launch · V1</Subhead>
+            <p className="mt-5 text-lg leading-relaxed">
+              3 December 2024. UniversalX: the first chain-agnostic trading
+              platform. 100% non-custodial. Any token, any chain, no bridge.
+              You hit Buy. The rest is the product’s problem.
+            </p>
+          </div>
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
           <ArticleHead
+            tone="invert"
             href="https://blog.particle.network/universalx/"
             kicker="Launch · December 2024"
             title="Welcome to UniversalX"
@@ -1051,7 +1166,8 @@ export function UniversalXCase() {
             thumbAlt="Welcome to UniversalX"
           />
         </div>
-        <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
+        <div className="mx-auto mt-10 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
           <p className="text-lg leading-relaxed">
             Deposit from twelve EVMs and Solana. One balance. Send to any
             chain. Pay gas in whatever you hold. Buy with a card if you have
@@ -1059,7 +1175,7 @@ export function UniversalXCase() {
           </p>
           <ol className="mt-8 grid gap-8 sm:grid-cols-3">
             <li>
-              <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
                 01
               </p>
               <p className="mt-2 font-display text-xl">The account</p>
@@ -1068,7 +1184,7 @@ export function UniversalXCase() {
               </p>
             </li>
             <li>
-              <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
                 02
               </p>
               <p className="mt-2 font-display text-xl">The trade</p>
@@ -1078,7 +1194,7 @@ export function UniversalXCase() {
               </p>
             </li>
             <li>
-              <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
                 03
               </p>
               <p className="mt-2 font-display text-xl">The gas</p>
@@ -1093,7 +1209,7 @@ export function UniversalXCase() {
             in 100+ countries two days after that.
           </p>
 
-          <Subhead>The desk · V2</Subhead>
+          <Subhead invert>The desk · V2</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Day zero was simple on purpose. High-volume traders said they
             could spot a token and could not read it. So V2, six weeks
@@ -1101,9 +1217,11 @@ export function UniversalXCase() {
             a chain. We did not become a CEX clone. We gave the room the
             tools it already expected, without the map.
           </p>
+          </div>
         </div>
-        <div className="mx-auto mt-10 max-w-3xl px-5 sm:px-6">
+        <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
           <ArticleHead
+            tone="invert"
             href="https://blog.particle.network/universalx-v2/"
             kicker="Product · January 2025"
             title="UniversalX V2"
@@ -1112,13 +1230,16 @@ export function UniversalXCase() {
             thumbAlt="UniversalX V2"
           />
         </div>
-        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+        <div className="mx-auto mt-8 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
           <p className="text-lg leading-relaxed">
             Real-time charts. Token discovery. Portfolio. Radar. Still one
             balance.
           </p>
+          </div>
         </div>
         <Figure
+          invert
           wide
           src={`${img}/ui-v2-1.png`}
           alt="V2 trading interface"
@@ -1151,14 +1272,16 @@ export function UniversalXCase() {
           />
         </Pair>
         <Figure
+          invert
           wide
           src={`${img}/radar.png`}
           alt="Radar: New, Blooming, Thriving"
           caption="Radar: New, Blooming, Thriving."
         />
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead className="mt-0">Getting the trenches paid · V3</Subhead>
+        <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
+          <Subhead invert className="mt-0">Getting the trenches paid · V3</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             June 2025. By then the trenches had told us two things: be
             faster, and pay us. V3 did both, and gave traders a reason to
@@ -1182,7 +1305,7 @@ export function UniversalXCase() {
             </li>
           </ul>
 
-          <Subhead>Toward Pro</Subhead>
+          <Subhead invert>Toward Pro</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Development for Pro started in early Q3 2025, rebuilding
             UniversalX from V3’s feedback: a new data engine, a new
@@ -1205,16 +1328,19 @@ export function UniversalXCase() {
               across 6 chains.
             </li>
           </ul>
+          </div>
         </div>
         <Figure
+          invert
           wide
           src={`${img}/pro-updates.png`}
           alt="UniversalX’s updates, in a single picture"
           caption="UniversalX’s updates, in a single picture."
         />
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead className="mt-0">Pro</Subhead>
+        <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
+          <Subhead invert className="mt-0">Pro</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             26 February 2026. UniversalX Pro: trade on any chain using SOL
             or stablecoins, with no bridging. Call tracking from thousands
@@ -1222,6 +1348,7 @@ export function UniversalXCase() {
             cross-chain trades. Native iOS and Android apps, synced with
             web.
           </p>
+          </div>
         </div>
         <Pair>
           <Slide
@@ -1237,15 +1364,18 @@ export function UniversalXCase() {
             frame="chart"
           />
         </Pair>
-        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+        <div className="mx-auto mt-8 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
           <p className="text-lg leading-relaxed">
             In July 2026 came a rebuild from the ground up: faster fills,
             zero-latency charts, quicker token data, and a workspace traders
             could lay out their own way.
           </p>
+          </div>
         </div>
-        <div className="mx-auto mt-10 max-w-3xl px-5 sm:px-6">
+        <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
           <ArticleHead
+            tone="invert"
             href="https://blog.particle.network/the-new-universalx-is-live-and-free/"
             kicker="Product · July 2026"
             title="The new UniversalX is live"
@@ -1255,8 +1385,9 @@ export function UniversalXCase() {
           />
         </div>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead className="mt-0">How we iterated</Subhead>
+        <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
+          <div className="max-w-2xl">
+          <Subhead invert className="mt-0">How we iterated</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Every release started as a complaint from a trader. Degens said
             V1 made tokens easy to spot and hard to read: V2 brought charts.
@@ -1271,15 +1402,11 @@ export function UniversalXCase() {
               campaign announced it.
             </strong>
           </p>
-          <Role>
-            We wrote the scopes for the technical team. Trader feedback
-            became a scope, the scope became the next release, and the
-            release became the next campaign.
-          </Role>
+          </div>
         </div>
-      </section>
+      </Band>
 
-      <section className="scroll-mt-24">
+      <Band>
         <Chapter id="results" n="06" title="Results">
           <Subhead>The lesson</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
@@ -1297,8 +1424,10 @@ export function UniversalXCase() {
             fees. Fees became a business.
           </p>
         </Chapter>
+      </Band>
 
-        <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
+      <div className="bg-surface py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6">
           <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
             The product
           </p>
@@ -1319,7 +1448,7 @@ export function UniversalXCase() {
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+        <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
           <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
             The pace
           </p>
@@ -1343,8 +1472,10 @@ export function UniversalXCase() {
             </div>
           ))}
         </div>
+      </div>
 
-        <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
+      <Band>
+        <div className="mx-auto max-w-2xl px-5 sm:px-6">
           <Subhead className="mt-0">Three lessons</Subhead>
           <div className="mt-8">
             <ArticleHead
@@ -1430,7 +1561,7 @@ export function UniversalXCase() {
             </p>
           </Link>
         </div>
-      </section>
+      </Band>
     </div>
   );
 }
