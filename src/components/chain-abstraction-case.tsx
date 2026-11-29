@@ -149,7 +149,7 @@ function Chapter({
     <div
       className={
         invert
-          ? "mx-auto max-w-2xl px-5 sm:px-6"
+          ? "mx-auto max-w-3xl px-5 sm:px-6"
           : "mx-auto max-w-2xl px-5 pt-20 sm:px-6"
       }
     >
@@ -168,7 +168,9 @@ function Chapter({
       >
         {title}
       </h2>
-      {children}
+      {children ? (
+        invert ? <div className="max-w-2xl">{children}</div> : children
+      ) : null}
     </div>
   );
 }
@@ -908,7 +910,7 @@ export function ChainAbstractionCase() {
         <Subhead
           id="positioning-product"
           invert
-          className="mx-auto mt-0 max-w-2xl px-5 text-left sm:px-6"
+          className="mx-auto mt-0 max-w-3xl px-5 text-left sm:px-6"
         >
           Step 3 · Universal Accounts
         </Subhead>
