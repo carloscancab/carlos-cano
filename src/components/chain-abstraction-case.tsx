@@ -7,7 +7,7 @@ const img = "/images/cases/particle";
 const toc = [
   { id: "context", label: "Context" },
   { id: "opportunity", label: "The opportunity" },
-  { id: "strategy", label: "Our strategy" },
+  { id: "strategy", label: "The marketing strategy" },
   { id: "positioning", label: "The positioning" },
   { id: "channels", label: "Channels and campaigns" },
   { id: "partners", label: "Partners" },
@@ -337,23 +337,27 @@ export function ChainAbstractionCase() {
           </p>
 
           <Subhead className="mt-14">Our goals</Subhead>
-          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed text-fg">
             <li>
-              Capture this market using our experience and knowledge of wallet
-              infrastructure and account abstraction.
+              Craft a product that solved Web3’s fragmentation problem using
+              our experience and knowledge of wallet infrastructure and
+              account abstraction.
             </li>
             <li>
-              Realize Particle’s vision across the entire ecosystem, at massive
-              scale.
+              Reverse-engineer a B2B2C marketing strategy to reposition and
+              rebrand the company, gaining notoriety for solving fragmentation
+              along the way.
             </li>
             <li>
-              Reposition and rebrand the company, and raise the funds to build
-              the product.
+              Raise the necessary funds to build this product.
             </li>
             <li>
-              Build the solutions so that users could stop suffering from
-              fragmentation behind the scenes, and gain notoriety along the
-              way.
+              Build the product so our existing customer base could be ported
+              in, and new adopters could quickly start using it.
+            </li>
+            <li>
+              Develop the necessary financial and technical adjacent
+              infrastructure along the way.
             </li>
           </ul>
 
@@ -367,12 +371,12 @@ export function ChainAbstractionCase() {
               <p className="text-sm tracking-[0.16em] text-faint uppercase">
                 My role
               </p>
-              <p className="mt-2 text-base leading-relaxed">
+              <p className="mt-2 text-lg leading-relaxed text-fg">
                 Senior Product Marketing Manager at Particle Network. I owned
-                brand, GTM, and the chain abstraction narrative, including
-                enablement for fundraising and partnerships. I was in every
-                operation, not at the head of a department: outside this, a
-                one-man team.
+                brand, content, GTM, and the chain abstraction narrative,
+                including enablement for fundraising and partnerships. I was in
+                every operation, sometimes as the leader, sometimes in a
+                support role. Always acting as a bridge across functions.
               </p>
             </div>
           </div>
@@ -380,8 +384,11 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="strategy" n="03" title="Our strategy">
-          <p className="mt-5 text-lg italic leading-relaxed">This was the plan.</p>
+        <Chapter id="strategy" n="03" title="The marketing strategy">
+          <p className="mt-5 text-lg leading-relaxed">
+            This was how we would carry out our goals from the marketing side.
+          </p>
+          <p className="mt-4 text-lg italic leading-relaxed">This was the plan.</p>
           <ol className="mt-8 grid gap-3">
             {[
               {
@@ -391,36 +398,48 @@ export function ChainAbstractionCase() {
               },
               {
                 n: "02",
-                emphasize: true,
-                title: "Position a solution that was viable for us.",
-                dek: "A product we could actually ship, from the wallet infrastructure and account abstraction we already had.",
+                title: "Create the category",
+                dek: "The general solution was chain abstraction: a category we branded internally and in public, so the industry had a name for the destination, not just a Particle product.",
               },
               {
                 n: "03",
-                emphasize: true,
-                title:
-                  "Build a place in the ecosystem where we were the leaders.",
-                dek: "A home for the category: the map, the coalition, the rooms, so the conversation happened in a place we led.",
+                title: "Position our product",
+                dek: "Universal Accounts was our solution to the problem: a product we could actually ship, from the wallet infrastructure and account abstraction we already had.",
               },
               {
                 n: "04",
-                emphasize: true,
-                title: "Create the hype.",
-                dek: "Once the problem was obvious, the solution was on the table, and we had a place in the ecosystem, we used that attention.",
+                title: "Build an ecosystem and unify it",
+                dek: "A home for the category: the map, the coalition, the rooms, so the conversation happened in a place we led.",
               },
               {
                 n: "05",
-                emphasize: true,
-                title:
-                  "Raise funds with that solution, so we could build it.",
-                dek: "The narrative and the solution were what we took to raise, so we could actually build what we had positioned.",
+                title: "Create the hype",
+                dek: "Once the problem was obvious, the solution was on the table, and we had a place in the ecosystem, we used that attention.",
               },
               {
                 n: "06",
-                emphasize: true,
-                title:
-                  "Launch our token, because the system we had in mind needed it.",
-                dek: "The token was not an add-on of the hype. The system we had in mind needed it, and we used the moment to launch.",
+                title: "Go where the attention was, and capitalize on it",
+                dek: "The events, rooms, and Spaces where the problem was said out loud, and the channels that actually moved the narrative, so we could stand where the industry was already looking.",
+              },
+              {
+                n: "07",
+                title: "Raise funds",
+                dek: "The narrative and the solution were what we took to raise, so we could actually build what we had positioned.",
+              },
+              {
+                n: "08",
+                title: "Apply the lessons we learned along the way",
+                dek: "What we learned in public, in the rooms, and in the testnet, we fed back into the work before we took the solution to market.",
+              },
+              {
+                n: "09",
+                title: "Launch our solution to market",
+                dek: "We used the moment we had built to launch our solution to market, and put it in people’s hands.",
+              },
+              {
+                n: "10",
+                title: "Next step: become an ecosystem",
+                dek: "The work did not stop at launch. The next step was to become an ecosystem: the coalition, the accounts in the market, and the chapters that followed.",
               },
             ].map((step) => (
               <li
@@ -432,11 +451,11 @@ export function ChainAbstractionCase() {
                 </span>
                 <div>
                   <p className="font-display text-xl leading-snug">
-                    {step.emphasize ? <strong>{step.title}</strong> : step.title}
+                    <strong>{step.title}</strong>
                   </p>
                   {step.dek ? (
-                    <p className="mt-1 text-base leading-relaxed text-muted">
-                      {step.emphasize ? <strong>{step.dek}</strong> : step.dek}
+                    <p className="mt-1 text-base leading-relaxed text-fg">
+                      {step.dek}
                     </p>
                   ) : null}
                 </div>
