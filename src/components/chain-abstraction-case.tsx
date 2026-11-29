@@ -5,16 +5,17 @@ import { Carousel, Slide } from "@/components/case-carousel";
 const img = "/images/cases/particle";
 
 const toc = [
-  { id: "sign-in", label: "Where we started" },
-  { id: "the-problem", label: "The problem (or opportunity!)" },
-  { id: "the-product", label: "Branding the solution" },
-  { id: "the-name", label: "The name" },
-  { id: "the-edges", label: "The edges" },
-  { id: "the-map", label: "The map" },
-  { id: "pioneer", label: "Pioneer" },
-  { id: "the-coalition", label: "The coalition" },
-  { id: "the-echo", label: "The echo" },
-  { id: "the-numbers", label: "The results" },
+  { id: "context", label: "Context" },
+  { id: "opportunity", label: "The opportunity" },
+  { id: "strategy", label: "Our strategy" },
+  { id: "positioning", label: "The positioning" },
+  { id: "aligning-the-team", label: "Aligning the team" },
+  { id: "content-strategy", label: "Content strategy" },
+  { id: "partners", label: "Partners" },
+  { id: "channels", label: "Channels and campaigns" },
+  { id: "launching", label: "Launching" },
+  { id: "results", label: "Results" },
+  { id: "beyond-the-launch", label: "Beyond the launch: 7702 and RWAs" },
 ] as const;
 
 function DarkBand({ children }: { children: ReactNode }) {
@@ -47,6 +48,20 @@ function Chapter({
       </h2>
       {children}
     </div>
+  );
+}
+
+
+function Placeholder({ children }: { children: ReactNode }) {
+  return (
+    <aside className="mt-8 border border-dashed border-rule px-5 py-4">
+      <p className="text-sm tracking-[0.16em] text-faint uppercase">
+        Placeholder
+      </p>
+      <p className="mt-2 text-base leading-relaxed text-muted italic">
+        {children}
+      </p>
+    </aside>
   );
 }
 
@@ -187,7 +202,10 @@ export function ChainAbstractionCase() {
       </nav>
 
       <section className="scroll-mt-24">
-        <Chapter id="sign-in" n="01" title="Where we started">
+        <Chapter id="context" n="01" title="Context">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            Where we started
+          </h3>
           <p className="mt-5 text-lg leading-relaxed">
             From day one, Particle Network did one thing: try to make Web3 as
             friendly as an app.
@@ -238,11 +256,65 @@ export function ChainAbstractionCase() {
             FinTech. Believe it or not, this was revolutionary.
           </figcaption>
         </figure>
+
+        <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
+            By late 2023, months before we announced chain abstraction, more
+            than 800 dApps were already integrating Particle’s
+            Wallet-as-a-Service, with 15 million wallet activations. By January
+            2024, Particle reported almost 900 projects and 17 million users.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            Source: Particle Network,{" "}
+            <a
+              href="https://blog.particle.network/celebrating-15m-end-users-debuting-our-token-centric-economy/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              “Celebrating 15M End-Users,”
+            </a>{" "}
+            26 October 2023.{" "}
+            <a
+              href="https://chainwire.org/2023/09/27/particle-network-surpasses-15-million-activated-wallets-after-launching-wallet-as-a-service-v2/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              September 2023 Chainwire release
+            </a>
+            . January 2024 figures:{" "}
+            <a
+              href="https://blog.particle.network/growth/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              Particle Network, Growth
+            </a>
+            .
+          </p>
+          <p className="mt-6 text-lg leading-relaxed">
+            However, Particle had bigger ambitions, and knew that the winner
+            in the UX category was far from determined.
+          </p>
+        </div>
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="the-problem" n="02" title="The problem (or opportunity!)">
-          <p className="mt-5 text-lg leading-relaxed">
+        <Chapter id="opportunity" n="02" title="The opportunity">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            The problem (or opportunity!)
+          </h3>
+        </Chapter>
+
+        <blockquote className="mx-auto mt-12 max-w-3xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
+          We had solved onboarding. The problem now was that every user base
+          was disconnected.
+        </blockquote>
+
+        <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             Right around 2024, Web3 collectively decided to make every app as
             difficult to use as possible.
           </p>
@@ -253,15 +325,117 @@ export function ChainAbstractionCase() {
             new gas tokens, an excess of bridges, and bigger problems tracking
             their money.
           </p>
-        </Chapter>
+          <p className="mt-4 text-lg leading-relaxed">
+            We saw a clear opportunity. At the same time, we had to make a
+            transition: position a product to raise funds, rebrand the company,
+            and try to solve a huge problem for Web3. It was an extremely
+            complicated operation.
+          </p>
+        </div>
 
         <blockquote className="mx-auto mt-12 max-w-3xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
-          We had solved onboarding. The problem now was that every user base
-          was disconnected.
-        </blockquote>
-        <blockquote className="mx-auto mt-8 max-w-3xl px-5 font-display text-3xl leading-[1.2] sm:px-6 sm:text-4xl">
           And certainly, The UX Company had to find a way to solve it.
         </blockquote>
+
+        <div className="mx-auto max-w-2xl px-5 sm:px-6">
+          <h3 className="mt-14 font-display text-2xl sm:text-3xl">Our goal</h3>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+            <li>
+              The opportunity for whoever solved this problem was gigantic.
+            </li>
+            <li>
+              Particle had bigger ambitions. We wanted to capture this market
+              using our experience and knowledge of wallet infrastructure and
+              account abstraction.
+            </li>
+            <li>
+              It was a problem that truly needed a solution, and an
+              opportunity for whoever was willing to deliver it.
+            </li>
+            <li>
+              At the same time, we had to reposition and rebrand the company,
+              and raise funds to build the product. It was an extremely
+              complicated operation.
+            </li>
+          </ul>
+
+          <div className="mt-10 flex items-start gap-4 border border-rule bg-surface p-5 sm:gap-5 sm:p-6">
+            <img
+              src="/images/portrait.jpg"
+              alt="Carlos Cano"
+              className="h-20 w-14 shrink-0 object-cover"
+            />
+            <div className="min-w-0">
+              <p className="text-sm tracking-[0.16em] text-faint uppercase">
+                My role
+              </p>
+              <p className="mt-2 text-base leading-relaxed">
+                Senior Product Marketing Manager at Particle Network. I owned
+                brand, GTM, and the chain abstraction narrative. The work that
+                follows in this case was mine to lead, and my responsibility.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="scroll-mt-24">
+        <Chapter id="strategy" n="03" title="Our strategy">
+          <p className="mt-5 text-lg leading-relaxed">This was the plan.</p>
+          <ol className="mt-8 grid gap-3">
+            {[
+              {
+                n: "01",
+                title: "Define the problem in public",
+                dek: "Make it obvious.",
+              },
+              {
+                n: "02",
+                title:
+                  "Build a place in the ecosystem where we were the leaders.",
+              },
+              {
+                n: "03",
+                title: "Position a solution that was viable for us.",
+              },
+              {
+                n: "04",
+                title:
+                  "Raise funds with that solution, so we could build it.",
+              },
+              {
+                n: "05",
+                title:
+                  "Use the hype we had created to launch, and to launch our token.",
+              },
+            ].map((step) => (
+              <li
+                key={step.n}
+                className="flex gap-5 border border-rule bg-surface px-5 py-4"
+              >
+                <span className="font-display text-2xl text-faint">
+                  {step.n}
+                </span>
+                <div>
+                  <p className="font-display text-xl leading-snug">
+                    {step.title}
+                  </p>
+                  {"dek" in step && step.dek ? (
+                    <p className="mt-1 text-base text-muted">{step.dek}</p>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Chapter>
+      </section>
+
+      <section className="scroll-mt-24">
+        <Chapter id="positioning" n="04" title="The positioning">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            Defining the problem in public
+          </h3>
+        </Chapter>
       </section>
 
       <DarkBand>
@@ -361,7 +535,10 @@ export function ChainAbstractionCase() {
       </DarkBand>
 
       <section className="scroll-mt-24">
-        <Chapter id="the-product" n="03" title="Branding the solution">
+        <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
+          <h3 className="font-display text-2xl sm:text-3xl">
+            Branding the solution
+          </h3>
           <p className="mt-5 text-lg leading-relaxed">
             We knew what our product needed to do to be a true solution:
           </p>
@@ -382,7 +559,7 @@ export function ChainAbstractionCase() {
               final consumer, you need to constantly engage them.
             </li>
           </ul>
-        </Chapter>
+        </div>
       </section>
 
       <section className="mt-14 bg-invert py-16 text-invert-fg sm:py-20">
@@ -512,14 +689,15 @@ export function ChainAbstractionCase() {
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="the-name" n="04" title="The name">
+        <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
+          <h3 className="font-display text-2xl sm:text-3xl">The name</h3>
           <p className="mt-5 text-lg leading-relaxed">
             Once the tax had a name, the destination needed one too. We
             published a definition. “Omnichain smart accounts” is a spec.
             “Our L1” is a sales pitch. “Chain abstraction” described the
             outcome, not our stack.
           </p>
-        </Chapter>
+        </div>
       </section>
 
       <DarkBand>
@@ -540,14 +718,15 @@ export function ChainAbstractionCase() {
       </DarkBand>
 
       <section className="scroll-mt-24">
-        <Chapter id="the-edges" n="05" title="The edges">
+        <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
+          <h3 className="font-display text-2xl sm:text-3xl">The edges</h3>
           <p className="mt-5 text-lg leading-relaxed">
             Next: what the category is. Three levels: blockchain, account,
             application. We took account-level on purpose. We already lived
             where the user sits, where the balance sits, where the signature
             happens.
           </p>
-        </Chapter>
+        </div>
       </section>
 
       <DarkBand>
@@ -606,7 +785,17 @@ export function ChainAbstractionCase() {
       </DarkBand>
 
       <section className="scroll-mt-24">
-        <Chapter id="the-map" n="06" title="The map">
+        <Chapter id="aligning-the-team" n="05" title="Aligning the team">
+          <Placeholder>
+            How you worked with product, engineering, BD, and leadership
+            around this narrative.
+          </Placeholder>
+        </Chapter>
+      </section>
+
+      <section className="scroll-mt-24">
+        <Chapter id="content-strategy" n="06" title="Content strategy">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">The map</h3>
           <p className="mt-5 text-lg leading-relaxed">
             We mapped which projects mattered most to rally behind the
             cause: who could play, and how.
@@ -642,39 +831,10 @@ export function ChainAbstractionCase() {
       </DarkBand>
 
       <section className="scroll-mt-24">
-        <Chapter id="pioneer" n="07" title="Pioneer">
-          <p className="mt-5 text-lg leading-relaxed">
-            Pioneer was the testnet. Co-testnets with partners. People sent,
-            swapped, and held a unified balance while the network was still
-            in rehearsal.
-          </p>
-        </Chapter>
-        <div className="mx-auto mt-10 grid max-w-3xl gap-4 px-5 sm:grid-cols-2 sm:px-6">
-          <figure>
-            <img
-              src={`${img}/cotestnet1.jpg`}
-              alt="Particle Pioneer co-testnet"
-              className="aspect-[3/2] w-full object-cover"
-            />
-            <figcaption className="mt-2 text-base text-muted">
-              Pioneer · co-testnet
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src={`${img}/cotestnet2.jpg`}
-              alt="Pioneer testnet, in use"
-              className="aspect-[3/2] w-full object-cover"
-            />
-            <figcaption className="mt-2 text-base text-muted">
-              Pioneer · testnet
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="scroll-mt-24">
-        <Chapter id="the-coalition" n="08" title="The coalition">
+        <Chapter id="partners" n="07" title="Partners">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            The coalition
+          </h3>
           <p className="mt-5 text-lg leading-relaxed">
             A definition on a blog does not move an industry. People have to
             say the problem out loud: on stages, in rooms, on Spaces.
@@ -738,86 +898,180 @@ export function ChainAbstractionCase() {
         </Body>
       </DarkBand>
 
+      <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
+        <h3 className="font-display text-2xl sm:text-3xl">The echo</h3>
+        <p className="mt-5 text-lg leading-relaxed">
+          The test was whether other people would say it. If the work stayed
+          in our deck, it was a campaign. If it showed up in someone else’s
+          roadmap, it was a category. Polygon built AggLayer so users would
+          not need to know which chain they are on. NEAR called it the next
+          frontier. Arcana named the same primitive: one balance. Messari
+          put it on the 2025 list.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
+        <Echo
+          href="https://polygon.technology/blog/clearing-up-agglayer-misconceptions"
+          who="Polygon"
+          handle="AggLayer"
+          text="This is an important kind of chain abstraction: users won’t need to know what chain they’re on."
+        />
+        <Echo
+          href="https://pages.near.org/blog/why-chain-abstraction-is-the-next-frontier-for-web3/"
+          who="NEAR"
+          handle="Illia Polosukhin"
+          text="Chain abstraction is the next frontier for web3."
+        />
+        <Echo
+          href="https://x.com/ArcanaNetwork/status/1926978355049513180"
+          who="Arcana"
+          handle="Unified Balance"
+          text="Assets across chains. One balance, one experience."
+        />
+        <Echo
+          href="https://messari.io/report/the-crypto-theses-2025"
+          who="Messari"
+          handle="Crypto Theses 2025"
+          text="Chain abstraction is shaping up to be one of the biggest trends to watch in the coming year."
+        />
+      </div>
+
+      <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
+        <p className="text-sm tracking-[0.16em] text-faint uppercase">
+          Elsewhere
+        </p>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+          The same line, used by other teams.
+        </p>
+        <div className="mt-6">
+          <Carousel>
+            <Slide
+              src={`${img}/mono-phrase.jpg`}
+              alt="Mono Protocol: one account, one balance, any chain"
+              caption="Mono Protocol · one account, one balance, any chain"
+            />
+            <Slide
+              src={`${img}/echo-tria.jpg`}
+              alt="Tria: one app, one balance"
+              caption="Tria · one app, one balance"
+            />
+            <Slide
+              src={`${img}/echo-onebalance.jpg`}
+              alt="OneBalance: a single spendable balance"
+              caption="OneBalance"
+            />
+            <Slide
+              src={`${img}/echo-arcana.jpg`}
+              alt="Arcana: unified balance, one experience"
+              caption="Arcana · one balance, one experience"
+            />
+            <Slide
+              src={`${img}/echo-okto.png`}
+              alt="Okto: one wallet interface across ecosystems"
+              caption="Okto · one wallet, 30+ ecosystems"
+            />
+          </Carousel>
+        </div>
+      </div>
+
       <section className="scroll-mt-24">
-        <Chapter id="the-echo" n="09" title="The echo">
+        <Chapter id="channels" n="08" title="Channels and campaigns">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            What worked
+          </h3>
           <p className="mt-5 text-lg leading-relaxed">
-            The test was whether other people would say it. If the work stayed
-            in our deck, it was a campaign. If it showed up in someone else’s
-            roadmap, it was a category. Polygon built AggLayer so users would
-            not need to know which chain they are on. NEAR called it the next
-            frontier. Arcana named the same primitive: one balance. Messari
-            put it on the 2025 list.
+            The events, rooms, and Spaces that carried the narrative stay in
+            Partners, inside The coalition, unsplit. This section is the
+            takeaway: which of those channels actually moved the narrative,
+            and why.
+          </p>
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            Events and rooms
+          </h3>
+          <p className="mt-5 text-lg leading-relaxed">
+            ETH Seoul in Hong Kong in April 2024, the Abstract Summit at
+            TOKEN2049, Abstract Coffee, and the chain-abstracted future panel
+            were the rooms where the problem was said out loud, alongside
+            stages and Spaces. A definition on a blog does not move an
+            industry. Those rooms, with their photos, stay in Partners.
+          </p>
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            The coalition as co-marketing
+          </h3>
+          <p className="mt-5 text-lg leading-relaxed">
+            The Coalition was how we expanded the ecosystem. Sixty-plus
+            networks signed on. That shared banner is what let other teams
+            stand in the category instead of watching it from a Particle
+            slide.
+          </p>
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">The echo</h3>
+          <p className="mt-5 text-lg leading-relaxed">
+            The test was whether other people would say it. Polygon on the
+            AggLayer, NEAR and Illia Polosukhin, Arcana, and Messari’s Crypto
+            Theses 2025 treated chain abstraction as a category, not a
+            Particle product. Teams such as Mono, Tria, OneBalance, Arcana,
+            and Okto started shipping under the same phrasing: one account,
+            one balance, any chain. That echo is the proof the channels
+            reached past our own audience. The quotes and product shots stay
+            in Partners.
+          </p>
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            Content distribution
+          </h3>
+          <p className="mt-5 text-lg leading-relaxed">
+            The fragmentation report, the formal definition, the levels
+            piece, and the landscape map were the pieces we could take into
+            those rooms and leave in the feed. They named the tax and the
+            destination, and they showed who could stand in the category. The
+            articles themselves stay in The opportunity, Positioning, and
+            Content strategy.
+          </p>
+          <Placeholder>
+            Sales enablement. What materials you gave BD and sales to close
+            integrations.
+          </Placeholder>
+        </Chapter>
+      </section>
+
+      <section className="scroll-mt-24">
+        <Chapter id="launching" n="09" title="Launching">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">Pioneer</h3>
+          <p className="mt-5 text-lg leading-relaxed">
+            Pioneer was the testnet. Co-testnets with partners. People sent,
+            swapped, and held a unified balance while the network was still
+            in rehearsal.
           </p>
         </Chapter>
-
-        <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
-          <Echo
-            href="https://polygon.technology/blog/clearing-up-agglayer-misconceptions"
-            who="Polygon"
-            handle="AggLayer"
-            text="This is an important kind of chain abstraction: users won’t need to know what chain they’re on."
-          />
-          <Echo
-            href="https://pages.near.org/blog/why-chain-abstraction-is-the-next-frontier-for-web3/"
-            who="NEAR"
-            handle="Illia Polosukhin"
-            text="Chain abstraction is the next frontier for web3."
-          />
-          <Echo
-            href="https://x.com/ArcanaNetwork/status/1926978355049513180"
-            who="Arcana"
-            handle="Unified Balance"
-            text="Assets across chains. One balance, one experience."
-          />
-          <Echo
-            href="https://messari.io/report/the-crypto-theses-2025"
-            who="Messari"
-            handle="Crypto Theses 2025"
-            text="Chain abstraction is shaping up to be one of the biggest trends to watch in the coming year."
-          />
-        </div>
-
-        <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
-          <p className="text-sm tracking-[0.16em] text-faint uppercase">
-            Elsewhere
-          </p>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-            The same line, used by other teams.
-          </p>
-          <div className="mt-6">
-            <Carousel>
-              <Slide
-                src={`${img}/mono-phrase.jpg`}
-                alt="Mono Protocol: one account, one balance, any chain"
-                caption="Mono Protocol · one account, one balance, any chain"
-              />
-              <Slide
-                src={`${img}/echo-tria.jpg`}
-                alt="Tria: one app, one balance"
-                caption="Tria · one app, one balance"
-              />
-              <Slide
-                src={`${img}/echo-onebalance.jpg`}
-                alt="OneBalance: a single spendable balance"
-                caption="OneBalance"
-              />
-              <Slide
-                src={`${img}/echo-arcana.jpg`}
-                alt="Arcana: unified balance, one experience"
-                caption="Arcana · one balance, one experience"
-              />
-              <Slide
-                src={`${img}/echo-okto.png`}
-                alt="Okto: one wallet interface across ecosystems"
-                caption="Okto · one wallet, 30+ ecosystems"
-              />
-            </Carousel>
-          </div>
+        <div className="mx-auto mt-10 grid max-w-3xl gap-4 px-5 sm:grid-cols-2 sm:px-6">
+          <figure>
+            <img
+              src={`${img}/cotestnet1.jpg`}
+              alt="Particle Pioneer co-testnet"
+              className="aspect-[3/2] w-full object-cover"
+            />
+            <figcaption className="mt-2 text-base text-muted">
+              Pioneer · co-testnet
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src={`${img}/cotestnet2.jpg`}
+              alt="Pioneer testnet, in use"
+              className="aspect-[3/2] w-full object-cover"
+            />
+            <figcaption className="mt-2 text-base text-muted">
+              Pioneer · testnet
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section className="scroll-mt-24">
-        <Chapter id="the-numbers" n="10" title="The results">
+        <Chapter id="results" n="10" title="Results">
+          <h3 className="mt-10 font-display text-2xl sm:text-3xl">
+            The results
+          </h3>
           <p className="mt-5 text-lg leading-relaxed">
             The narrative moved capital. Teams raised on chain abstraction.
             Analysts wrote it into the year ahead. We used it in public for
@@ -916,10 +1170,211 @@ export function ChainAbstractionCase() {
               7702 Collective
             </Link>
             , and{" "}
-            <Link to="/studio" className="underline underline-offset-4 hover:text-fg">
+            <Link
+              to="/studio"
+              className="underline underline-offset-4 hover:text-fg"
+            >
               Real-World Value
             </Link>
             .
+          </p>
+        </div>
+      </section>
+
+      <section className="scroll-mt-24">
+        <Chapter id="beyond-the-launch" n="11" title="Beyond the launch: 7702 and RWAs">
+          <p className="mt-5 text-lg leading-relaxed">
+            The narrative did not stop at Pioneer. We kept publishing after
+            the testnet, and the definition kept showing up in the market.
+          </p>
+        </Chapter>
+
+        <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-10 px-5 sm:px-6">
+          <ArticleHead
+            href="https://blog.particle.network/is-chain-abstraction-relevant-in-2025/"
+            kicker="Article · June 2025"
+            title="Is chain abstraction still relevant in 2025?"
+            dek="What shipped, and what didn’t, a year later."
+            thumb={`${img}/frag-hero.jpg`}
+            thumbAlt="Is chain abstraction still relevant in 2025?"
+          />
+          <ArticleHead
+            href="https://blog.particle.network/web3-fragmentation-report-2025/"
+            kicker="Report · July 2025"
+            title="Web3 fragmentation report (vol. 2)"
+            dek="TVL, users, and fragmentation a year later. New numbers."
+            thumb="/images/og/frag2.png"
+            thumbAlt="Web3 fragmentation report, volume 2"
+          />
+          <ArticleHead
+            href="https://blog.particle.network/transcending-onchain-announcing-the-universal-layer-for-rwas-stablecoins-digital-assets/"
+            kicker="Article · August 2025"
+            title="Transcending onchain"
+            dek="A universal layer for RWAs, stablecoins, and digital assets. Retail-ready, still non-custodial."
+            thumb={`${img}/ua-hero.png`}
+            thumbAlt="Transcending onchain"
+          />
+          <ArticleHead
+            href="https://blog.particle.network/the-particle-chain-is-launching-on-avalanche/"
+            kicker="Article · September 2025"
+            title="The Particle Chain, on Avalanche"
+            dek="The coordination layer under Universal Accounts, launching as an Avalanche L1."
+            thumb="/images/og/particle-avax.png"
+            thumbAlt="The Particle Chain, on Avalanche"
+          />
+          <ArticleHead
+            href="https://blog.particle.network/2025-review/"
+            kicker="Article · January 2026"
+            title="2025 in review"
+            dek="UniversalX, the SDK, the TGE, the Avalanche L1."
+            thumb="/images/og/2025-review.jpg"
+            thumbAlt="2025 in review"
+          />
+        </div>
+
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <Placeholder>
+            Confirm UA rollout across 500+ dApps. The live case already states
+            250 dApps committed and 90+ live, in Results.
+          </Placeholder>
+
+          <h3 className="mt-14 font-display text-2xl sm:text-3xl">
+            Positioning for RWAs
+          </h3>
+          <p className="mt-5 text-lg leading-relaxed">
+            The chain abstraction narrative also had a next chapter: position
+            Particle for the wave of real-world assets and stablecoins coming
+            onchain.
+          </p>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+            <li>
+              In August 2025 we published Transcending onchain, framing
+              Universal Accounts as a universal layer for RWAs, stablecoins,
+              and digital assets: retail-ready, and still non-custodial.
+            </li>
+            <li>
+              That same season, Particle was on the ground at Korea Blockchain
+              Week in Seoul and at Token2049 in Singapore. We joined an
+              interoperability panel at DeFi x RWA, hosted by OKX and Tokka,
+              and on 2 October we hosted RWA Unfiltered: Hot Takes, Hard
+              Truths & Candid Debates, a brunch in Singapore with industry
+              leaders.
+            </li>
+            <li>
+              Out of those two cities we launched Real-World Value, a Particle
+              Network podcast I hosted. We sat down with traveling and local
+              innovators in RWAs, AI, stablecoins, and crypto infrastructure.
+              Guests included leaders from Chainlink, Solana, Centrifuge,
+              Noble, Plume, Polymath, RedStone, and GAIB, among others.
+              Episodes went out weekly on X and on Particle’s YouTube.
+            </li>
+          </ul>
+          <p className="mt-6 text-sm leading-relaxed text-muted">
+            Source: Particle Network,{" "}
+            <a
+              href="https://blog.particle.network/transcending-onchain-announcing-the-universal-layer-for-rwas-stablecoins-digital-assets/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              “Transcending Onchain,”
+            </a>{" "}
+            4 August 2025. Events and podcast launch:{" "}
+            <a
+              href="https://blog.particle.network/particle-network-recap-q3-2025/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              “Particle Network Recap: Q3, 2025,”
+            </a>{" "}
+            17 October 2025. Also:{" "}
+            <a
+              href="https://blog.particle.network/2025-review/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              “End of Year Update: Our 2025 In Review”
+            </a>
+            ;{" "}
+            <a
+              href="https://blog.particle.network/particle-network-october-november-recap/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              “Particle Network, October-November Recap”
+            </a>
+            . Portfolio:{" "}
+            <Link to="/studio" className="underline underline-offset-4">
+              Real-World Value
+            </Link>
+            .
+          </p>
+          <Placeholder>
+            Your exact role in the RWA positioning, beyond hosting Real-World
+            Value and the Transcending onchain piece. Panels, the RWA
+            Unfiltered brunch, any other writing or GTM.
+          </Placeholder>
+          <Placeholder>
+            Results of this positioning. Reach, deals, partnerships, or
+            anything else you want named.
+          </Placeholder>
+
+          <p className="mt-10 text-lg leading-relaxed">
+            The next step was EIP-7702: bring the universal account
+            experience to regular Ethereum wallets. Any existing account,
+            upgraded in place. Privy, Dynamic, Magic. No migration.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-10 px-5 sm:px-6">
+          <ArticleHead
+            href="https://blog.particle.network/eip-7702/"
+            kicker="Article · March 2026"
+            title="EIP-7702: Supercharging Universal Accounts"
+            dek="Any existing account, upgraded in place. Privy, Dynamic, Magic. No migration."
+            thumb="/images/cases/7702/video.jpg"
+            thumbAlt="EIP-7702: Supercharging Universal Accounts"
+          />
+        </div>
+
+        <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
+            That focus took shape in the 7702 Collective, co-founded with
+            leading teams. Builders shipping EIP-7702: accounts people already
+            have, upgraded in place.
+          </p>
+          <Placeholder>
+            Your role in the 7702 Collective.
+          </Placeholder>
+        </div>
+
+        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-10 px-5 sm:px-6">
+          <ArticleHead
+            href="https://7702collective.com/"
+            kicker="Initiative · April 2026"
+            title="The 7702 Collective"
+            dek="Co-founded with leading teams. EIP-7702, accounts people already have, infrastructure that consolidates."
+            thumb="/images/cases/7702/collective.jpg"
+            thumbAlt="The 7702 Collective"
+          />
+          <ArticleHead
+            href="https://7702collective.com/report.html"
+            kicker="Report · April 2026"
+            title="The State of Crypto Innovation"
+            dek="The Collective’s first report. Infrastructure that is actually shipping."
+            thumb="/images/cases/7702/collective.jpg"
+            thumbAlt="The State of Crypto Innovation"
+          />
+        </div>
+
+        <div className="mx-auto mt-12 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
+            What the account became in the market is Universal X: the product
+            that put real money through this technology. That story is the
+            next case.
           </p>
         </div>
 
