@@ -386,59 +386,65 @@ export function ChainAbstractionCase() {
       <section className="scroll-mt-24">
         <Chapter id="strategy" n="03" title="The marketing strategy">
           <p className="mt-5 text-lg leading-relaxed">
-            This was how we would carry out our goals from the marketing side.
+            How we would carry out our goals from the marketing side, building
+            towards a product, an ecosystem, a fundraise, and everything in
+            between.
           </p>
-          <p className="mt-4 text-lg italic leading-relaxed">This was the plan.</p>
           <ol className="mt-8 grid gap-3">
             {[
               {
                 n: "01",
                 title: "Define the problem in public",
-                dek: "Make it obvious. Name the fragmentation, publish it, and give the industry something it could not ignore.",
+                dek: "Raise awareness. Name the fragmentation, quantify its impact, and give the industry something it could not ignore.",
               },
               {
                 n: "02",
                 title: "Create the category",
-                dek: "The general solution was chain abstraction: a category we branded internally and in public, so the industry had a name for the destination, not just a Particle product.",
+                dek: "Carve out a niche that we could champion. Name this category openly and publicly, so the industry had a name for the destination and anyone could join it as a movement.",
               },
               {
                 n: "03",
                 title: "Position our product",
-                dek: "Universal Accounts was our solution to the problem: a product we could actually ship, from the wallet infrastructure and account abstraction we already had.",
+                dek: "Define the product and specify how we would transition from the wallet and account abstraction infrastructure we already had. Our existing user base and the ecosystem at large had to love it.",
               },
               {
                 n: "04",
-                title: "Build an ecosystem and unify it",
-                dek: "A home for the category: the map, the coalition, the rooms, so the conversation happened in a place we led.",
+                title: "Build an ecosystem",
+                dek: "Be the tide that lifted all boats. Build alliances, create shared spaces, and be featured in every conversation.",
               },
               {
                 n: "05",
                 title: "Create the hype",
-                dek: "Once the problem was obvious, the solution was on the table, and we had a place in the ecosystem, we used that attention.",
+                dek: "Use our own resources to pour fuel on every conversation around the problem, the solution, and our movement.",
               },
               {
                 n: "06",
-                title: "Go where the attention was, and capitalize on it",
-                dek: "The events, rooms, and Spaces where the problem was said out loud, and the channels that actually moved the narrative, so we could stand where the industry was already looking.",
+                title: "Go where the attention was, with tailored marketing",
+                dek: "Retail users, application builders, and institutions each have their own pipelines, incentives, and need different marketing funnels.",
               },
               {
                 n: "07",
-                title: "Raise funds",
-                dek: "The narrative and the solution were what we took to raise, so we could actually build what we had positioned.",
+                title: "Take an MVP to market",
+                dek: "Pioneer was the testnet. Co-testnets with partners: people sent, swapped, and held a unified balance while the network was still in rehearsal.",
               },
               {
                 n: "08",
-                title: "Apply the lessons we learned along the way",
-                dek: "What we learned in public, in the rooms, and in the testnet, we fed back into the work before we took the solution to market.",
+                title: "Enable our closers and support",
+                dek: "The narrative and the solution needed to be ready for leadership to close investors and BD to confirm integrations.",
               },
               {
                 n: "09",
+                title: "Apply the lessons we learned along the way",
+                dek: "What we learn in public, in conversations, and in the MVP, we feed back into the work before the final push.",
+              },
+              {
+                n: "10",
                 title: "Launch our solution to market",
                 dek: "We used the moment we had built to launch our solution to market, and put it in people’s hands.",
               },
               {
-                n: "10",
-                title: "Next step: become an ecosystem",
+                n: "11",
+                title: "Become our own ecosystem",
                 dek: "The work did not stop at launch. The next step was to become an ecosystem: the coalition, the accounts in the market, and the chapters that followed.",
               },
             ].map((step) => (
