@@ -118,6 +118,7 @@ function ArticleHead({
   dek,
   thumb,
   thumbAlt,
+  tone = "invert",
 }: {
   href: string;
   kicker: string;
@@ -125,7 +126,9 @@ function ArticleHead({
   dek: string;
   thumb: string;
   thumbAlt: string;
+  tone?: "invert" | "paper";
 }) {
+  const onPaper = tone === "paper";
   return (
     <a
       href={href}
@@ -139,21 +142,49 @@ function ArticleHead({
         className="aspect-[16/9] w-full shrink-0 object-cover sm:h-[4.75rem] sm:w-36 sm:aspect-auto"
       />
       <div className="min-w-0">
-        <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
+        <p
+          className={
+            onPaper
+              ? "text-sm font-medium tracking-[0.16em] uppercase text-fg"
+              : "text-sm font-medium tracking-[0.16em] uppercase opacity-90"
+          }
+        >
           {kicker}
         </p>
         <h3 className="mt-1 font-display text-xl leading-snug group-hover:underline sm:text-2xl">
           {title}
         </h3>
-        <p className="mt-1.5 text-base leading-relaxed opacity-80">{dek}</p>
+        <p
+          className={
+            onPaper
+              ? "mt-1.5 text-base leading-relaxed text-muted"
+              : "mt-1.5 text-base leading-relaxed opacity-80"
+          }
+        >
+          {dek}
+        </p>
       </div>
     </a>
   );
 }
 
-function Body({ children }: { children: ReactNode }) {
+function Body({
+  children,
+  tone = "invert",
+}: {
+  children: ReactNode;
+  tone?: "invert" | "paper";
+}) {
   return (
-    <div className="mt-8 border-t border-white/15 pt-8">{children}</div>
+    <div
+      className={
+        tone === "paper"
+          ? "mt-8 border-t border-rule pt-8"
+          : "mt-8 border-t border-white/15 pt-8"
+      }
+    >
+      {children}
+    </div>
   );
 }
 
@@ -635,92 +666,93 @@ export function ChainAbstractionCase() {
             “Our L1” is a sales pitch. “Chain abstraction” described the
             outcome, not our stack.
           </p>
-        </div>
 
-        <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/what-is-chain-abstraction-a-formal-definition/"
-          kicker="Article · June 2024"
-          title="What is chain abstraction?"
-          dek="A formal definition of chain abstraction."
-          thumb={`${img}/definition.jpg`}
-          thumbAlt="What is chain abstraction?"
-        />
-        <Body>
-          <p className="font-display text-2xl leading-[1.25] sm:text-3xl">
-            Chain abstraction: a user experience exempt from the manual
-            processes required to interact with multiple chains.
-          </p>
-        </Body>
-        </DarkBand>
+          <div className="mt-10">
+            <ArticleHead
+              href="https://blog.particle.network/what-is-chain-abstraction-a-formal-definition/"
+              kicker="Article · June 2024"
+              title="What is chain abstraction?"
+              dek="A formal definition of chain abstraction."
+              thumb={`${img}/definition.jpg`}
+              thumbAlt="What is chain abstraction?"
+              tone="paper"
+            />
+            <Body tone="paper">
+              <p className="font-display text-2xl leading-[1.25] text-fg sm:text-3xl">
+                Chain abstraction: a user experience exempt from the manual
+                processes required to interact with multiple chains.
+              </p>
+            </Body>
+          </div>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead className="mt-0">The edges</Subhead>
+          <Subhead>The edges</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             Next: what the category is. Three levels: blockchain, account,
             application. We took account-level on purpose. We already lived
             where the user sits, where the balance sits, where the signature
             happens.
           </p>
+
+          <div className="mt-10">
+            <ArticleHead
+              href="https://blog.particle.network/chain-abstraction-levels-user-experience/"
+              kicker="Article · May 2024"
+              title="The limits and the core"
+              dek="Blockchain-level, account-level, application-level."
+              thumb={`${img}/levels-hero.jpg`}
+              thumbAlt="Multi-level chain abstraction"
+              tone="paper"
+            />
+          </div>
         </div>
 
-        <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/chain-abstraction-levels-user-experience/"
-          kicker="Article · May 2024"
-          title="The limits and the core"
-          dek="Blockchain-level, account-level, application-level."
-          thumb={`${img}/levels-hero.jpg`}
-          thumbAlt="Multi-level chain abstraction"
-        />
-        <Body>
-          <figure>
-            <img
-              src={`${img}/levels.png`}
-              alt="Three levels of chain abstraction: blockchain, account, application"
-              className="w-full"
-            />
-            <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-              Blockchain-level, account-level, application-level.
-            </figcaption>
-          </figure>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-8 max-w-3xl px-5 sm:px-6">
             <figure>
               <img
-                src={`${img}/entering.jpg`}
-                alt="BTC Connect: entering Bitcoin"
+                src={`${img}/levels.png`}
+                alt="Three levels of chain abstraction: blockchain, account, application"
                 className="w-full"
               />
-              <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-                BTC Connect.
+              <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                Blockchain-level, account-level, application-level.
               </figcaption>
             </figure>
-            <figure>
-              <img
-                src={`${img}/intents.jpg`}
-                alt="Intent-centric architecture"
-                className="w-full"
-              />
-              <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-                Intent-centric architecture.
-              </figcaption>
-            </figure>
-            <figure className="sm:col-span-2">
-              <img
-                src={`${img}/levels-tweet.jpg`}
-                alt="The levels article, in the feed"
-                className="mx-auto max-w-md"
-              />
-              <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-                The levels article, posted.
-              </figcaption>
-            </figure>
-          </div>
-        </Body>
-        </DarkBand>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <figure>
+                <img
+                  src={`${img}/entering.jpg`}
+                  alt="BTC Connect: entering Bitcoin"
+                  className="w-full"
+                />
+                <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                  BTC Connect.
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={`${img}/intents.jpg`}
+                  alt="Intent-centric architecture"
+                  className="w-full"
+                />
+                <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                  Intent-centric architecture.
+                </figcaption>
+              </figure>
+              <figure className="sm:col-span-2">
+                <img
+                  src={`${img}/levels-tweet.jpg`}
+                  alt="The levels article, in the feed"
+                  className="mx-auto max-w-md"
+                />
+                <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                  The levels article, posted.
+                </figcaption>
+              </figure>
+            </div>
+        </div>
 
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <p className="mt-5 text-lg leading-relaxed">
+        <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
+          <p className="text-lg leading-relaxed">
             We knew what our product needed to do to be a true solution:
           </p>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
@@ -740,10 +772,7 @@ export function ChainAbstractionCase() {
               final consumer, you need to constantly engage them.
             </li>
           </ul>
-        </div>
-
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <p className="text-lg leading-relaxed">
+          <p className="mt-10 text-lg leading-relaxed">
             The report made the problem public, and obvious. What followed was
             the product: a solution we could actually ship.
           </p>
