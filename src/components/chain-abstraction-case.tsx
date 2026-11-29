@@ -175,30 +175,6 @@ function Chapter({
 }
 
 
-function Placeholder({
-  children,
-  label = "Placeholder",
-}: {
-  children: ReactNode;
-  label?: string;
-}) {
-  const isDraft = label.toLowerCase() === "draft";
-  return (
-    <aside className="mt-8 border border-dashed border-rule px-5 py-4">
-      <p className="text-sm tracking-[0.16em] text-faint uppercase">
-        {label}
-      </p>
-      <div
-        className={`mt-2 text-base leading-relaxed ${
-          isDraft ? "text-fg" : "text-muted italic"
-        }`}
-      >
-        {children}
-      </div>
-    </aside>
-  );
-}
-
 function Subhead({
   children,
   className = "mt-10",
@@ -363,9 +339,44 @@ function Echo({
   );
 }
 
+function Glance({ rows }: { rows: [string, string][] }) {
+  return (
+    <div className="mx-auto mt-10 max-w-2xl border border-rule bg-surface px-5 py-8 sm:px-6">
+      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+        At a glance
+      </p>
+      <dl className="mt-6 space-y-5">
+        {rows.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              {k}
+            </dt>
+            <dd className="mt-1.5 text-lg leading-relaxed">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export function ChainAbstractionCase() {
   return (
     <div className="pb-24">
+      <Glance
+        rows={[
+          ["Role", "Senior Product Marketing Manager, Particle Network"],
+          ["Campaign Period", "2024–2026"],
+          ["Team", "Led a team of six across BD and DevRel"],
+          [
+            "Mine",
+            "Brand, content, partnerships, GTM, and the chain abstraction narrative, from the category definition to the creative system, plus enablement for fundraising. Later, Particle’s RWA positioning and the partnerships behind it, and the 7702 Collective, which I led.",
+          ],
+          [
+            "Results",
+            "$25M raised · $15B processed through Universal Accounts · 250 integration commitments · 1.6M Pioneer users",
+          ],
+        ]}
+      />
       <nav
         aria-label="Contents"
         className="mx-auto mt-10 max-w-3xl border-y border-rule px-5 py-6 sm:px-6"
@@ -570,8 +581,10 @@ export function ChainAbstractionCase() {
                 Senior Product Marketing Manager at Particle Network. I owned
                 brand, content, GTM, and the chain abstraction narrative,
                 including enablement for fundraising and partnerships. I was in
-                every operation, sometimes as the leader, sometimes in a
-                support role. Always acting as a bridge across functions.
+                every operation, leading the narrative and acting as a bridge
+                across functions. Later, I led Particle’s RWA positioning and
+                the partnerships that came out of it, and ran the 7702
+                Collective end to end.
               </p>
             </div>
           </div>
@@ -784,11 +797,13 @@ export function ChainAbstractionCase() {
           </Subhead>
           <Subhead>The name</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            Once the problem had a name, the destination needed one too. We
-            published a definition. “Omnichain smart accounts” is a spec.
-            “Our L1” is a sales pitch. “Chain abstraction” described the
-            outcome in a way multiple solutions could identify with it. We
-            broadened the category beyond our stack on purpose.
+            Once the problem had a name, the destination needed one too, so
+            we published a formal definition. We could have called it
+            “omnichain smart accounts,” but that is a spec, and “our L1”
+            would have been a sales pitch. “Chain abstraction” described the
+            outcome, and it was broad enough for other solutions to see
+            themselves in it. We made the category bigger than our own stack
+            on purpose.
           </p>
 
           <div className="mt-10">
@@ -822,10 +837,11 @@ export function ChainAbstractionCase() {
 
           <Subhead>The edges</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            Next: what the category is. Three levels: blockchain, account,
-            application. We took account-level on purpose. We already lived
-            where the user sits, where the balance sits, where the signature
-            happens.
+            Next, we set the edges of the category. We split it into three
+            levels (blockchain, account, and application) and claimed the
+            account level on purpose, because that is where our wallet
+            infrastructure already lived, right next to the user’s balance
+            and signature.
           </p>
 
           <div className="mt-10">
@@ -972,8 +988,8 @@ export function ChainAbstractionCase() {
               </p>
               <p className="mt-2 font-display text-xl">Universal Gas</p>
               <p className="mt-2 text-base leading-relaxed opacity-80">
-                Universal Gas. Pay the fee in whatever they hold. The
-                destination’s gas token is ours to fetch.
+                Users pay the fee in whatever they hold, and we fetch the
+                destination’s gas token.
               </p>
             </li>
           </ol>
@@ -1034,6 +1050,31 @@ export function ChainAbstractionCase() {
         </div>
         </div>
 
+        <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
+          <Subhead className="mt-0">The creative</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            I owned the creative system behind the narrative: the names, the
+            visual concepts, and the voice. I didn’t design the graphics
+            directly, but I conceptualized every one of them.
+          </p>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+            <li>
+              <strong>A naming system.</strong> Universal Accounts, Universal
+              Liquidity, and Universal Gas: one family, so the product
+              explained itself and every new piece had an obvious place to go.
+            </li>
+            <li>
+              <strong>A visual language.</strong> Diagrams that made an
+              abstract category concrete: the evolution from monolithic to
+              modular to abstracted, the levels of chain abstraction, and one
+              balance across many chains.
+            </li>
+            <li>
+              <strong>A voice.</strong> We led with the outcome (one account,
+              one balance, any chain) and left the specs for the docs.
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section className="scroll-mt-24">
@@ -1100,14 +1141,15 @@ export function ChainAbstractionCase() {
             <li>
               <strong>Users.</strong> Particle Pioneer let people send, swap,
               hold a unified balance, and pay gas in any token while the
-              network was still in rehearsal. By go-live, it had 1.6 million
+              network was still on testnet. By go-live, it had 1.6 million
               users. UniversalX later gave them a product to put real money
               into.
             </li>
             <li>
               <strong>Builders.</strong> The formal definition, the landscape
-              map, the Chain Abstraction Coalition, and the co-testnets gave
-              other teams a category to stand in, and a reason to integrate
+              map, all the research published around chain abstraction, the
+              Chain Abstraction Coalition, and the co-testnets gave other
+              teams a category to stand in, and a reason to integrate
               Universal Accounts.
             </li>
             <li>
@@ -1124,50 +1166,55 @@ export function ChainAbstractionCase() {
             The campaigns were only as strong as the work we could put in
             front of people. That started with the content strategy.
           </p>
-          <Subhead>01 · Content</Subhead>
-          <Subhead>Content strategy</Subhead>
+          <Subhead>01 · Content & Research</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            We mapped which projects mattered most to rally behind the
-            cause: who could play, and how.
+            Content carried most of the strategy. We defined the problem in
+            public, named the category, positioned the product, built the
+            ecosystem, and created the hype through research and writing that
+            the industry could use and repeat.
           </p>
-        </div>
-
-
-
-        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
-          <Subhead className="mt-0">Content distribution</Subhead>
+          <Subhead>The arc</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The fragmentation report, the formal definition, the levels
-            piece, and the landscape map were the pieces we could take into
-            every room and leave in the feed. They named the problem and the
-            destination, and they showed who could stand in the category.
-          </p>
-
-          <Subhead>02 · Research</Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
-            Research was the backbone of the campaigns: our own, and our
-            contributions to others’, built to be echoed elsewhere.
+            Our chain abstraction content from 2024 to 2026 followed the same
+            strategy:
           </p>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
             <li>
-              The main piece was the State of Web3 fragmentation report. It
-              quantified the cost of fragmentation and gave the industry
-              something it could not ignore.
+              Mid-2024: the fragmentation report and the formal definition.
+              We named the problem and the destination so the category had a
+              shape.
             </li>
             <li>
-              The landscape map was research we also used as content: who
-              was in which lane, and who could stand in the category.
+              Late 2024: the levels piece, the landscape map, and the
+              Coalition announcement. Research that showed who could stand in
+              the category and how the movement was forming.
+            </li>
+            <li>
+              2025: Universal Accounts, UniversalX, the $PARTI token, and the
+              year-in-review pieces. Content that moved from category to
+              product to results.
+            </li>
+            <li>
+              2026: the continued roadmap (Universal Deposit SDK, Agent
+              Accounts, 7702) and the second fragmentation report. The
+              narrative kept expanding as the product shipped.
             </li>
           </ul>
+          <p className="mt-5 text-lg leading-relaxed">
+            Every piece was written to be reused in decks, partner meetings,
+            the feed, and the materials that closed the raise and the
+            integrations.
+          </p>
 
-          <Subhead>03 · Amplification</Subhead>
+          <Subhead>02 · Amplification</Subhead>
           <Subhead>Events and rooms</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            ETH Seoul in Hong Kong in April 2024, the Abstract Summit at
-            TOKEN2049, Abstract Coffee, and the chain-abstracted future panel
-            were the rooms where the problem was said out loud, alongside
-            stages and Spaces. A definition on a blog does not move an
-            industry.
+            We wanted to be in every relevant room of the period. We spoke
+            on stages, joined panels, co-hosted side events, and partnered
+            with the organizers of the major gatherings for chain
+            abstraction. Whenever the industry talked about fragmentation or
+            the next step in UX, we were there, putting Universal Accounts
+            in the conversation.
           </p>
           </div>
           <div className="mx-auto mt-8 max-w-3xl px-5 sm:px-6">
@@ -1195,22 +1242,24 @@ export function ChainAbstractionCase() {
             </Carousel>
           </div>
           <div className="mx-auto max-w-2xl px-5 sm:px-6">
-          <Subhead>04 · MVP / testnet</Subhead>
+          <Subhead>03 · MVP / testnet</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            Pioneer was the testnet. Co-testnets with partners. People sent,
-            swapped, and held a unified balance while the network was still
-            in rehearsal.
+            Pioneer was the MVP. It put Universal Accounts in people’s hands
+            while the network was still on testnet, so they could send, swap,
+            hold a unified balance, and pay gas in any token, and it showed
+            us what actually worked.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            That was how we took an MVP to market: a preparation for launch,
-            so the campaigns could point to something people could actually
-            use.
+            The co-testnets with Coalition members let us see the product in
+            different ecosystems and get real feedback before mainnet. Every
+            wave taught us something about the UX, the messaging, and what
+            builders and users needed next.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             By the time we were ready to go live, Particle Pioneer had 1.6
-            million users, more than 200 million Universal Account testnet
-            transactions, and four waves of co-testnets with 11 Coalition
-            members, including Arbitrum, Base, Berachain, and Taiko.
+            million users and more than 200 million Universal Account
+            transactions on testnet. It proved the concept, showed us the
+            gaps, and gave the campaigns real numbers to point to.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <figure>
@@ -1235,16 +1284,7 @@ export function ChainAbstractionCase() {
             </figure>
           </div>
 
-          <Subhead>05 · Ecosystem initiatives</Subhead>
-          <Subhead>The coalition as co-marketing</Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
-            The Coalition was how we expanded the ecosystem. Sixty-plus
-            networks signed on. That shared banner is what let other teams
-            stand in the category instead of watching it from a Particle
-            slide.
-          </p>
-
-          <Subhead>06 · Enablement: same story, every room</Subhead>
+          <Subhead>04 · Enablement: same story, every room</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             The narrative and the solution had to be ready for BD to confirm
             integrations and for leadership to close investors, not only for
@@ -1330,6 +1370,50 @@ export function ChainAbstractionCase() {
               </figcaption>
             </figure>
           </div>
+          <div className="mt-14">
+            <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              Investor deck · May 2024
+            </p>
+            <h3 className="mt-2 font-display text-2xl sm:text-3xl">
+              The modular L1 powering chain abstraction
+            </h3>
+            <figure className="mt-8">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <img
+                  src={`${img}/deck-dilemma-multichain.jpg`}
+                  alt="The dilemma of multichain Web3"
+                  className="w-full"
+                />
+                <img
+                  src={`${img}/deck-where-abstraction.jpg`}
+                  alt="Where chain abstraction sits"
+                  className="w-full"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                From the deck: the dilemma of multichain Web3, and where
+                chain abstraction sits.
+              </figcaption>
+            </figure>
+            <figure className="mt-8">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <img
+                  src={`${img}/deck-position-hub.jpg`}
+                  alt="Our position as the chain abstraction hub"
+                  className="w-full"
+                />
+                <img
+                  src={`${img}/deck-partner-network.jpg`}
+                  alt="The partner network behind it"
+                  className="w-full"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-muted">
+                Our position as the chain abstraction hub, and the partner
+                network behind it.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -1353,7 +1437,7 @@ export function ChainAbstractionCase() {
             The first work of the Coalition was Co-Testnets: integrations of
             Universal Accounts on Particle Pioneer, so people in those
             ecosystems could send, swap, and hold a unified balance, and pay
-            gas in any token, while the network was still in rehearsal. Four
+            gas in any token, while the network was still on testnet. Four
             waves of Co-Testnets reached 11 Coalition members, including
             Arbitrum, Base, Berachain, and Taiko.
           </p>
@@ -1405,12 +1489,10 @@ export function ChainAbstractionCase() {
       <section className="scroll-mt-24">
         <Chapter id="launching" n="07" title="Launching">
           <p className="mt-5 text-lg leading-relaxed">
-            The testnet was the preparation: Pioneer, the co-testnets, and
-            the people who sent, swapped, and held a unified balance while
-            the network was still in rehearsal.
-          </p>
-          <p className="mt-5 text-lg leading-relaxed">
-            The launch was Universal Accounts on mainnet.
+            Pioneer was the rehearsal. The launch put Universal Accounts on
+            mainnet, inside a trading app, where people could finally use
+            them with real money. It brought in our first real volume and
+            revenue, and it put the category we had named into production.
           </p>
           <Subhead>Early Access</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
@@ -1462,13 +1544,24 @@ export function ChainAbstractionCase() {
             </Body>
           </div>
 
-          <Placeholder label="Draft">
-            <p>
-              Your exact role in the launch, beyond the public announcements
-              (both pieces ran under Word Abstractor), still needs to be
-              named.
-            </p>
-          </Placeholder>
+          <Subhead>$PARTI</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            On 25 March 2025 we launched $PARTI, the economic layer behind
+            Universal Accounts. It is the gas token of the Particle Chain and
+            the coordination engine for Universal Accounts, and it gave the
+            community that had been with us since Pioneer a way to own a
+            piece of the system.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            The token went live through an exclusive Token Generation Event
+            on Binance Wallet, run on BNB Chain with PancakeSwap, and the
+            sale was more than 160x oversubscribed. Particle was also the
+            13th project in Binance’s HODLer Airdrops program, and our own
+            airdrop put 9% of the supply in the hands of the people who had
+            already used the product. The same day, $PARTI listed on
+            Binance, OKX, and Gate, so the narrative we had spent a year
+            building finally had a market behind it.
+          </p>
         </Chapter>
       </section>
 
@@ -1477,9 +1570,9 @@ export function ChainAbstractionCase() {
           <Subhead>The results</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             <strong>
-              The narrative moved capital. Teams raised on chain abstraction.
-              Analysts wrote it into the year ahead. We used it in public for
-              a $25M raise.
+              The narrative moved capital. Other teams raised on chain
+              abstraction, analysts put it on their lists for the year ahead,
+              and we used it in public for our own $25M raise.
             </strong>
           </p>
         </Chapter>
@@ -1498,6 +1591,12 @@ export function ChainAbstractionCase() {
                 </p>
               </li>
               <li>
+                <p className="font-display text-5xl tracking-tight">$15B</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Volume processed through Universal Accounts.
+                </p>
+              </li>
+              <li>
                 <p className="font-display text-5xl tracking-tight">110,900</p>
                 <p className="mt-2 text-base leading-relaxed text-muted">
                   Universal Accounts, Q1 2025. +557.6% quarter on quarter.
@@ -1507,14 +1606,15 @@ export function ChainAbstractionCase() {
               <li>
                 <p className="font-display text-5xl tracking-tight">250</p>
                 <p className="mt-2 text-base leading-relaxed text-muted">
-                  dApps committed to integrate. 90+ live. 60+ Coalition
+                  Integration commitments from dApps. 60+ Coalition
                   networks.
                 </p>
               </li>
               <li>
-                <p className="font-display text-5xl tracking-tight">$15B</p>
+                <p className="font-display text-5xl tracking-tight">1.6M</p>
                 <p className="mt-2 text-base leading-relaxed text-muted">
-                  Volume processed through Universal Accounts.
+                  Pioneer users on testnet. 200M+ Universal Account
+                  transactions.
                 </p>
               </li>
             </ul>
@@ -1551,12 +1651,12 @@ export function ChainAbstractionCase() {
       <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
         <Subhead className="mt-0">The echo</Subhead>
         <p className="mt-5 text-lg leading-relaxed">
-          The test was whether other people would say it. If the work stayed
-          in our deck, it was a campaign. If it showed up in someone else’s
-          roadmap, it was a category. Polygon built AggLayer so users would
-          not need to know which chain they are on. NEAR called it the next
-          frontier. Arcana named the same primitive: one balance. Messari
-          put it on the 2025 list.
+          The real test was whether other people would use the term. Polygon
+          described AggLayer as a kind of chain abstraction, NEAR’s Illia
+          Polosukhin called it the next frontier for Web3, and Messari put
+          it on its list of trends to watch in 2025. Teams such as Mono,
+          Tria, OneBalance, Arcana, and Okto started shipping under the same
+          promise: one account, one balance, any chain.
         </p>
         <p className="mt-5 text-lg leading-relaxed">
           Polygon on the AggLayer, NEAR and Illia Polosukhin, Arcana, and
@@ -1677,8 +1777,9 @@ export function ChainAbstractionCase() {
       <section className="scroll-mt-24">
         <Chapter id="beyond-the-launch" n="09" title="Beyond the launch: 7702 and RWAs">
           <p className="mt-5 text-lg leading-relaxed">
-            The narrative did not stop at Pioneer. We kept publishing after
-            the testnet, and the definition kept showing up in the market.
+            After mainnet, the narrative kept growing in two directions:
+            real-world assets, and the wallets people already had, through
+            EIP-7702.
           </p>
         </Chapter>
 
@@ -1765,20 +1866,53 @@ export function ChainAbstractionCase() {
               Episodes went out weekly on X and on Particle’s YouTube.
             </li>
           </ul>
-          <Placeholder>
-            Your exact role in the RWA positioning, beyond hosting Real-World
-            Value and the Transcending onchain piece. Panels, the RWA
-            Unfiltered brunch, any other writing or GTM.
-          </Placeholder>
-          <Placeholder>
-            Results of this positioning. Reach, deals, partnerships, or
-            anything else you want named.
-          </Placeholder>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <figure>
+              <img
+                src={`${img}/rwa-kbw-panel.png`}
+                alt="On stage at Korea Blockchain Week, Seoul, September 2025"
+                className="w-full"
+              />
+            </figure>
+            <figure>
+              <img
+                src={`${img}/rwa-kbw-keynote.png`}
+                alt="Keynote at Korea Blockchain Week, Seoul, September 2025"
+                className="w-full"
+              />
+            </figure>
+          </div>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            On stage at Korea Blockchain Week, Seoul, September 2025.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <figure>
+              <img
+                src={`${img}/rwa-unfiltered-brunch.jpg`}
+                alt="RWA Unfiltered in Singapore"
+                className="w-full"
+              />
+            </figure>
+            <figure>
+              <img
+                src={`${img}/rwa-podcast.png`}
+                alt="Recording Real-World Value"
+                className="w-full"
+              />
+            </figure>
+          </div>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            RWA Unfiltered in Singapore, and recording Real-World Value.
+          </p>
 
           <p className="mt-10 text-lg leading-relaxed">
-            The next step was EIP-7702: bring the universal account
-            experience to regular Ethereum wallets. Any existing account,
-            upgraded in place. Privy, Dynamic, Magic. No migration.
+            The next step was EIP-7702. With it, any externally owned
+            account (the kind most people already have) can be upgraded in
+            place into a Universal Account, with no new address, no asset
+            migration, and no need to leave the wallet users already trust.
+            It works with the wallets builders already use, like Privy,
+            Dynamic, and Magic. Universal Accounts stopped being something
+            you had to adopt and became something you could turn on.
           </p>
         </div>
 
@@ -1797,13 +1931,11 @@ export function ChainAbstractionCase() {
 
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
-            That focus took shape in the 7702 Collective, co-founded with
-            leading teams. Builders shipping EIP-7702: accounts people already
-            have, upgraded in place.
+            We didn’t want 7702 to stay a Particle release, so we co-founded
+            the 7702 Collective with other leading teams building on it. The
+            Collective published reports, ran the UXmaxx Hackathon, and put
+            the infrastructure in front of the rest of the industry.
           </p>
-          <Placeholder>
-            Your role in the 7702 Collective.
-          </Placeholder>
         </div>
 
         <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-10 px-5 sm:px-6">

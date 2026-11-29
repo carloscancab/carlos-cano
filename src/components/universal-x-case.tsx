@@ -12,14 +12,14 @@ const toc = [
     id: "channels",
     label: "Channels and campaigns",
     children: [
-      { id: "campaign-jackpot", label: "01 · Giveaways and Universal Jackpot" },
-      { id: "campaign-diamonds", label: "02 · Diamonds" },
-      { id: "campaign-trenches", label: "03 · Getting the trenches paid" },
-      { id: "campaign-cabals", label: "04 · Cabals" },
-      { id: "campaign-chains", label: "05 · Every chain, a campaign" },
-      { id: "campaign-bnb-week", label: "06 · BNB Week" },
-      { id: "campaign-launchpads", label: "07 · Launchpads inside the terminal" },
-      { id: "campaign-kols", label: "08 · KOLs and high-volume traders" },
+      { id: "campaign-jackpot", label: "01 · Promotions: Giveaways and Universal Jackpot" },
+      { id: "campaign-diamonds", label: "02 · Loyalty: Diamonds" },
+      { id: "campaign-trenches", label: "03 · Cashback: Getting the trenches paid" },
+      { id: "campaign-cabals", label: "04 · Referral: Cabals" },
+      { id: "campaign-chains", label: "05 · Partnerships: Every chain, a campaign" },
+      { id: "campaign-bnb-week", label: "06 · Promotions: BNB Week" },
+      { id: "campaign-launchpads", label: "07 · Partnerships: Launchpads inside the terminal" },
+      { id: "campaign-kols", label: "08 · Affiliates: KOLs and high-volume traders" },
     ],
   },
   { id: "launching", label: "Launching and iterating" },
@@ -270,9 +270,44 @@ function Pair({ children }: { children: ReactNode }) {
   );
 }
 
+function Glance({ rows }: { rows: [string, string][] }) {
+  return (
+    <div className="mx-auto mt-10 max-w-2xl border border-rule bg-surface px-5 py-8 sm:px-6">
+      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+        At a glance
+      </p>
+      <dl className="mt-6 space-y-5">
+        {rows.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              {k}
+            </dt>
+            <dd className="mt-1.5 text-lg leading-relaxed">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export function UniversalXCase() {
   return (
     <div className="pb-24">
+      <Glance
+        rows={[
+          ["Role", "Senior Product Marketing Manager, Particle Network"],
+          ["Period", "December 2024 – August 2026"],
+          ["Team", "Led a team of six across BD and DevRel"],
+          [
+            "Mine",
+            "GTM, positioning, and branding; growth program design; main UX writer of the platform; messaging for 150+ KOLs; partnerships with chains and launchpads.",
+          ],
+          [
+            "Results",
+            "$1B+ cumulative volume · $8M average annual revenue · Top 10 among spot trading platforms",
+          ],
+        ]}
+      />
       <nav
         aria-label="Contents"
         className="mx-auto mt-10 max-w-3xl border-y border-rule px-5 py-6 sm:px-6"
@@ -315,15 +350,15 @@ export function UniversalXCase() {
         <Chapter id="context" n="01" title="Context">
           <Subhead>Where we started</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            We had a sentence. One account. One balance. Any chain. It had
-            a name, a map, a coalition.
+            We had a sentence: one account, one balance, any chain. It came
+            with a name, a map, and a coalition.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             By the end of 2024, chain abstraction was a category with our
             definition on it. Sixty-plus networks had signed on to the Chain
             Abstraction Coalition. We had raised $25M to build it. And
-            Universal Accounts had been rehearsed by 1.6 million Pioneer
-            users on testnet.
+            1.6 million Pioneer users had already tried Universal Accounts
+            on testnet.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             <strong>
@@ -370,7 +405,8 @@ export function UniversalXCase() {
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             <strong>
-              In the trenches, fragmentation stopped being an abstract tax.
+              In the trenches, fragmentation stopped being an abstract
+              problem.
               It cost you the trade.
             </strong>
           </p>
@@ -436,10 +472,9 @@ export function UniversalXCase() {
             apps. Traders could feel it the same day.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            So we took the sentence and made a product people could open.
-            Not an SDK for later. A thing you could trade with today. So the
-            market could feel the technology. So we could acquire users. So
-            it could become a business.
+            So we turned the sentence into a product people could open and
+            trade with that same day. It would let the market feel the
+            technology, bring us users, and give us a business.
           </p>
 
           <Subhead invert>Our goals</Subhead>
@@ -501,15 +536,14 @@ export function UniversalXCase() {
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             <strong>
-              Standing out would be easy. Staying would not. The work was to
-              be important to the people who trade, not useful in theory to
-              everyone.
+              Standing out would be easy. Getting traders to stay would be
+              the hard part, so we set out to matter to the people who trade
+              instead of being useful in theory to everyone.
             </strong>
           </p>
           <Subhead>The message</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            Outcome first. Not “intent-centric infrastructure.” Trade any
-            token, on any chain. Never bridge again.
+            We led with what the trader gets:
           </p>
         </Chapter>
 
@@ -565,9 +599,12 @@ export function UniversalXCase() {
             </li>
           </ol>
           <p className="mt-10 text-lg leading-relaxed">
-            And a character to carry it. The ChAD did not care which chain a
-            token lived on. While your competition was bridging, you already
-            bought.
+            The ChAD carried the message: a trader who did not care which
+            chain a token lived on, and who had already bought while everyone
+            else was still bridging.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            The audience was retail traders, so the voice was theirs.
           </p>
         </div>
         <Pair>
@@ -590,10 +627,10 @@ export function UniversalXCase() {
         <Chapter invert id="channels" n="04" title="Channels and campaigns">
           <Subhead invert>What worked</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The room needed a reason to trade here. Traders do not switch
-            terminals for a better architecture. They switch for speed, for
-            money, and for the people they trade with. Every campaign paid
-            in at least one of the three.
+            We had to give people a reason to trade here. Traders do not
+            switch terminals for a better architecture. They switch for
+            speed, for money, and for the people they trade with. Every
+            campaign paid in at least one of the three.
           </p>
           <p className="mt-6 text-lg leading-relaxed">
             We went where traders already were:
@@ -608,8 +645,7 @@ export function UniversalXCase() {
               Telegram Mini App to trade from there.
             </li>
             <li>
-              KOLs and high-volume traders in the West, and above all in
-              Asia.
+              KOLs and high-volume traders.
             </li>
             <li>
               The chains and launchpads themselves, as co-marketing
@@ -622,13 +658,77 @@ export function UniversalXCase() {
               chain, a launchpad, or a trader on the other side.
             </strong>
           </p>
+          <p className="mt-10 text-lg leading-relaxed">
+            The programs, at a glance:
+          </p>
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[36rem] text-left text-base leading-relaxed">
+              <thead>
+                <tr className="border-b border-white/20 text-sm font-medium tracking-[0.16em] uppercase">
+                  <th className="py-3 pr-4 font-medium">Program</th>
+                  <th className="py-3 pr-4 font-medium">Mechanic</th>
+                  <th className="py-3 font-medium">Proof point</th>
+                </tr>
+              </thead>
+              <tbody className="align-top">
+                {[
+                  [
+                    "Promotions",
+                    "Universal Jackpot: trade, tweet, or invite friends to mint tickets for onchain raffles. Six rounds, several co-run with chains.",
+                    "$30K+ given out by Jackpot IV.",
+                  ],
+                  [
+                    "Loyalty",
+                    "Diamonds: seasons of points for trading and referrals, with Boosters for community OGs.",
+                    "10M Diamonds in Season 0, pointing our whole past community at the terminal.",
+                  ],
+                  [
+                    "Cashback",
+                    "Cash rewards on every trade, double or triple what competitors paid.",
+                    "Up to 30% cash rewards on Moonshot launches.",
+                  ],
+                  [
+                    "Referral",
+                    "Cabals: friend groups competing on combined volume and PnL.",
+                    "A $10K prize pool in round one, then public Cabals with their own Telegram groups.",
+                  ],
+                  [
+                    "Partnerships",
+                    "Every new chain launched as a co-marketing campaign.",
+                    "10+ chains, from Base and BNB Chain to HyperEVM, Mantle, and Monad.",
+                  ],
+                  [
+                    "Promotions",
+                    "BNB Week: extra cash, zero gas, and a $10K jackpot.",
+                    "A 6× spike in daily volume.",
+                  ],
+                  [
+                    "Partnerships",
+                    "Launchpads integrated into the terminal.",
+                    "23+ launchpads across 6 chains.",
+                  ],
+                  [
+                    "Affiliates",
+                    "150+ KOLs and trading groups, with custom cashback and referral deals.",
+                    "Every KOL link tracked onchain with our own attribution tool.",
+                  ],
+                ].map(([prog, mech, proof], i) => (
+                  <tr key={`${prog}-${i}`} className="border-b border-white/10">
+                    <th className="py-3 pr-4 font-medium">{prog}</th>
+                    <td className="py-3 pr-4">{mech}</td>
+                    <td className="py-3">{proof}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Chapter>
       </Band>
 
       <Campaign
         id="campaign-jackpot"
         n="01"
-        title="Giveaways and Universal Jackpot"
+        title="Promotions: Giveaways and Universal Jackpot"
         tone="paper"
       >
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
@@ -682,7 +782,7 @@ export function UniversalXCase() {
         </Pair>
       </Campaign>
 
-      <Campaign id="campaign-diamonds" n="02" title="Diamonds" tone="surface">
+      <Campaign id="campaign-diamonds" n="02" title="Loyalty: Diamonds" tone="surface">
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
             Particle had years of community behind it: The People’s
@@ -733,7 +833,7 @@ export function UniversalXCase() {
       <Campaign
         id="campaign-trenches"
         n="03"
-        title="Getting the trenches paid"
+        title="Cashback: Getting the trenches paid"
         tone="paper"
       >
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
@@ -783,7 +883,7 @@ export function UniversalXCase() {
         </div>
       </Campaign>
 
-      <Campaign id="campaign-cabals" n="04" title="Cabals" tone="surface">
+      <Campaign id="campaign-cabals" n="04" title="Referral: Cabals" tone="surface">
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
             Trading as a team sport. Cabals let a group of friends trade
@@ -831,7 +931,7 @@ export function UniversalXCase() {
       <Campaign
         id="campaign-chains"
         n="05"
-        title="Every chain, a campaign"
+        title="Partnerships: Every chain, a campaign"
         tone="paper"
       >
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
@@ -958,7 +1058,7 @@ export function UniversalXCase() {
         </Pair>
       </Campaign>
 
-      <Campaign id="campaign-bnb-week" n="06" title="BNB Week" tone="surface">
+      <Campaign id="campaign-bnb-week" n="06" title="Promotions: BNB Week" tone="surface">
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
             <strong>BNB szn is here. Don’t fade it this time.</strong>
@@ -996,7 +1096,7 @@ export function UniversalXCase() {
       <Campaign
         id="campaign-launchpads"
         n="07"
-        title="Launchpads inside the terminal"
+        title="Partnerships: Launchpads inside the terminal"
         tone="paper"
       >
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
@@ -1076,7 +1176,7 @@ export function UniversalXCase() {
       <Campaign
         id="campaign-kols"
         n="08"
-        title="KOLs and high-volume traders"
+        title="Affiliates: KOLs and high-volume traders"
         tone="surface"
       >
         <div className="mx-auto mt-8 max-w-2xl px-5 sm:px-6">
@@ -1135,6 +1235,15 @@ export function UniversalXCase() {
               </li>
             ))}
           </ol>
+          <Subhead className="mt-14">How we measured it</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            We coded our own tool so that every KOL link doubled as onchain
+            attribution: each link was tied to the accounts it brought in,
+            and to everything those accounts did onchain. We could see which
+            KOLs and groups brought traders who actually traded, not just
+            clicks, and we used that data to set UniversalX’s conversion
+            rates and build its funnels.
+          </p>
         </div>
       </Campaign>
 
@@ -1214,8 +1323,9 @@ export function UniversalXCase() {
             Day zero was simple on purpose. High-volume traders said they
             could spot a token and could not read it. So V2, six weeks
             later: charts, radar, a desk that still did not ask you to pick
-            a chain. We did not become a CEX clone. We gave the room the
-            tools it already expected, without the map.
+            a chain. We did not turn into a CEX clone. We gave traders the
+            tools they already expected, without asking them to think about
+            chains.
           </p>
           </div>
         </div>
@@ -1410,18 +1520,17 @@ export function UniversalXCase() {
         <Chapter id="results" n="06" title="Results">
           <Subhead>The lesson</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            <strong>
-              We did not try to be everything for everyone. We tried to be
-              the important thing for the people who already cared about
-              what we could give them. A terminal. A unified balance. A
-              reason to stay.
-            </strong>
+            Chain abstraction made us different on day one, but being
+            different is cheap. What kept people was knowing exactly who we
+            were for: traders who did not want to bridge or pick a gas
+            token, and just wanted the token.
           </p>
           <Subhead>The speed</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            Launch in December. A professional terminal in January. The
-            application started charging and did not stop. Volume became
-            fees. Fees became a business.
+            We launched in December and had a professional terminal by
+            January. The app started charging fees early and never stopped,
+            so volume turned straight into revenue. Cumulative volume passed
+            $670M by August 2025, and kept climbing past $1B.
           </p>
         </Chapter>
       </Band>
@@ -1457,7 +1566,7 @@ export function UniversalXCase() {
           {[
             [
               "6 wks",
-              "Launch to V2. The buy button stayed. Charts arrived six weeks later.",
+              "Launch to V2. The buy button stayed, and the desk got charts.",
             ],
             ["19.3k", "Daily trades, Q1 2025."],
             [
@@ -1495,8 +1604,8 @@ export function UniversalXCase() {
               </p>
               <p className="mt-2 font-display text-xl">Different on day one</p>
               <p className="mt-2 text-base leading-relaxed">
-                If you ship chain-agnostic, you are already not the others.
-                Spend that. Do not hide it.
+                Shipping chain-agnostic already set us apart. Use that
+                instead of hiding it.
               </p>
             </li>
             <li>
