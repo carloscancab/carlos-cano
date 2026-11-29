@@ -68,15 +68,26 @@ function Chapter({
 }
 
 
-function Placeholder({ children }: { children: ReactNode }) {
+function Placeholder({
+  children,
+  label = "Placeholder",
+}: {
+  children: ReactNode;
+  label?: string;
+}) {
+  const isDraft = label.toLowerCase() === "draft";
   return (
     <aside className="mt-8 border border-dashed border-rule px-5 py-4">
       <p className="text-sm tracking-[0.16em] text-faint uppercase">
-        Placeholder
+        {label}
       </p>
-      <p className="mt-2 text-base leading-relaxed text-muted italic">
+      <div
+        className={`mt-2 text-base leading-relaxed ${
+          isDraft ? "text-fg" : "text-muted italic"
+        }`}
+      >
         {children}
-      </p>
+      </div>
     </aside>
   );
 }
@@ -881,6 +892,39 @@ export function ChainAbstractionCase() {
             takeaway: which of those channels actually moved the narrative,
             and why.
           </p>
+          <p className="mt-8 text-lg leading-relaxed">
+            The channels were informed by what is common in Web3:
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+            <li>Discord, Telegram, and above all X.</li>
+          </ul>
+          <p className="mt-6 text-lg leading-relaxed">
+            We deliberately ignored:
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+            <li>Pre-releases.</li>
+            <li>Paid advertising on sites.</li>
+            <li>Over-indexing our spend on research.</li>
+          </ul>
+          <p className="mt-6 text-lg leading-relaxed">We bet on:</p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+            <li>
+              Campaigns aimed directly at our users, that we could incentivize
+              through our partner network.
+            </li>
+            <li>
+              KOLs (key opinion leaders) who helped amplify our message.
+            </li>
+            <li>Building a strong newsletter.</li>
+            <li>
+              Being present in every conversation happening at the time, at
+              in-person events and in X Spaces.
+            </li>
+          </ul>
+          <p className="mt-6 text-lg leading-relaxed">
+            This worked in part because of the specific moment. Web3 changes
+            fast, so you have to test a lot, and ride the trends.
+          </p>
         </Chapter>
 
         <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
@@ -888,6 +932,7 @@ export function ChainAbstractionCase() {
             The campaigns were only as strong as the work we could put in
             front of people. That started with the content strategy.
           </p>
+          <Subhead>01 · Content</Subhead>
           <Subhead>Content strategy · The map</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             We mapped which projects mattered most to rally behind the
@@ -923,6 +968,34 @@ export function ChainAbstractionCase() {
       </DarkBand>
 
         <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <Subhead className="mt-0">Content distribution</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The fragmentation report, the formal definition, the levels
+            piece, and the landscape map were the pieces we could take into
+            those rooms and leave in the feed. They named the tax and the
+            destination, and they showed who could stand in the category. The
+            articles themselves stay in The positioning, and in the content
+            strategy above.
+          </p>
+
+          <Subhead>02 · Research</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The research was there to serve the campaigns, not to become the
+            spend. We did not over-index on it.
+          </p>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
+            <li>
+              The main piece was the State of Web3 fragmentation report, in
+              The positioning. It quantified the tax and gave the industry
+              something it could not ignore.
+            </li>
+            <li>
+              The landscape map above was research we also used as content:
+              who was in which lane, and who could stand in the category.
+            </li>
+          </ul>
+
+          <Subhead>03 · Amplification</Subhead>
           <Subhead>Events and rooms</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             ETH Seoul in Hong Kong in April 2024, the Abstract Summit at
@@ -930,13 +1003,6 @@ export function ChainAbstractionCase() {
             were the rooms where the problem was said out loud, alongside
             stages and Spaces. A definition on a blog does not move an
             industry. Those rooms, with their photos, stay in Partners.
-          </p>
-          <Subhead>The coalition as co-marketing</Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
-            The Coalition was how we expanded the ecosystem. Sixty-plus
-            networks signed on. That shared banner is what let other teams
-            stand in the category instead of watching it from a Particle
-            slide.
           </p>
           <Subhead>The echo</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
@@ -949,18 +1015,65 @@ export function ChainAbstractionCase() {
             reached past our own audience. The quotes and product shots stay
             in Partners.
           </p>
-          <Subhead>Content distribution</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The fragmentation report, the formal definition, the levels
-            piece, and the landscape map were the pieces we could take into
-            those rooms and leave in the feed. They named the tax and the
-            destination, and they showed who could stand in the category. The
-            articles themselves stay in The opportunity, The positioning,
-            and in the content strategy above.
+            And, in the channels we had chosen:
           </p>
-          <Placeholder>
-            Sales enablement. What materials you gave BD and sales to close
-            integrations.
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+            <li>
+              KOLs (key opinion leaders) who helped amplify the message.
+            </li>
+            <li>A newsletter we bet on building.</li>
+            <li>
+              A presence in the conversations of the moment, at in-person
+              events and in X Spaces.
+            </li>
+          </ul>
+
+          <Subhead>04 · MVP / testnet</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            Pioneer was the testnet. Co-testnets with partners. People sent,
+            swapped, and held a unified balance while the network was still
+            in rehearsal.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            That was how we took an MVP to market: the campaigns could point
+            to something people could actually use. The photos stay in
+            Launching.
+          </p>
+
+          <Subhead>05 · Ecosystem initiatives</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            The Coalition was how we expanded the ecosystem. Sixty-plus
+            networks signed on. That shared banner is what let other teams
+            stand in the category instead of watching it from a Particle
+            slide.
+          </p>
+
+          <Subhead>06 · Direct B2B messaging and sales enablement</Subhead>
+          <Placeholder label="Draft">
+            <p>
+              The narrative and the solution had to be ready for BD to
+              confirm integrations, not only for the feed. Same story we were
+              telling in public: the tax, the destination, Universal Accounts
+              as the product, and the Coalition as proof the category was
+              bigger than us.
+            </p>
+            <p className="mt-3 italic text-muted">
+              The specific materials we put in those conversations still need
+              to be named.
+            </p>
+          </Placeholder>
+
+          <Subhead>07 · Investor relations enablement</Subhead>
+          <Placeholder label="Draft">
+            <p>
+              The same narrative had to be ready for leadership to close
+              investors. We used that story in public for the $25M raise, as
+              Results already states.
+            </p>
+            <p className="mt-3 italic text-muted">
+              The specific investor materials still need to be named.
+            </p>
           </Placeholder>
         </div>
       </section>
