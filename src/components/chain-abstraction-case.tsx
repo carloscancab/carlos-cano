@@ -247,14 +247,18 @@ export function ChainAbstractionCase() {
           <p className="mt-4 text-lg leading-relaxed">
             A person could go into a dApp, start using it the way they open
             Gmail, create a wallet instantly, and deposit assets. The tools
-            allowed them to forget about seed phrases, the network’s gas token,
-            extensions, and receiving a lecture every time they opened a dApp.
+            let them forget about seed phrases, the network’s gas token,
+            extensions, and getting a lecture every time they opened a dApp.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            <strong className="font-medium">
-              This was, of course, before Web3 decided to complicate
-              everything again.
+            <strong>
+              By January 2024, Particle reported almost 900 live projects
+              using this infrastructure, and 17 million users.
             </strong>
+          </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            This was, of course, before Web3 decided to complicate everything
+            again.
           </p>
         </Chapter>
 
@@ -266,50 +270,22 @@ export function ChainAbstractionCase() {
           />
           <figcaption className="mt-3 text-base leading-relaxed text-muted">
             Wallet-as-a-Service. An account inside an app, just like in
-            FinTech. Believe it or not, this was revolutionary.
+            FinTech. Believe it or not, this was revolutionary in 2023.
           </figcaption>
         </figure>
 
         <div className="mx-auto mt-10 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
-            By late 2023, months before we announced chain abstraction, more
-            than 800 dApps were already integrating Particle’s
-            Wallet-as-a-Service, with 15 million wallet activations. By January
-            2024, Particle reported almost 900 projects and 17 million users.
+            <strong>
+              However, we at Particle had bigger ambitions, and knew that the
+              panorama was changing quickly.
+            </strong>
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            Source: Particle Network,{" "}
-            <a
-              href="https://blog.particle.network/celebrating-15m-end-users-debuting-our-token-centric-economy/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              “Celebrating 15M End-Users,”
-            </a>{" "}
-            26 October 2023.{" "}
-            <a
-              href="https://chainwire.org/2023/09/27/particle-network-surpasses-15-million-activated-wallets-after-launching-wallet-as-a-service-v2/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              September 2023 Chainwire release
-            </a>
-            . January 2024 figures:{" "}
-            <a
-              href="https://blog.particle.network/growth/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4"
-            >
-              Particle Network, Growth
-            </a>
-            .
-          </p>
-          <p className="mt-6 text-lg leading-relaxed">
-            However, Particle had bigger ambitions, and knew that the winner
-            in the UX category was far from determined.
+          <p className="mt-4 text-lg leading-relaxed">
+            <strong>
+              As such, the winner in crypto’s UX category was far from
+              determined.
+            </strong>
           </p>
         </div>
       </section>
@@ -318,7 +294,7 @@ export function ChainAbstractionCase() {
         <Chapter id="opportunity" n="02" title="The opportunity" />
 
         <aside className="mx-auto mt-12 flex max-w-xl items-center bg-invert px-8 py-12 text-invert-fg sm:min-h-[22rem] sm:px-12 sm:py-16">
-          <p className="font-display text-2xl leading-snug sm:text-3xl">
+          <p className="font-display text-2xl italic leading-snug sm:text-3xl">
             We had solved onboarding. The problem now was that every user base
             was disconnected.
           </p>
@@ -337,13 +313,17 @@ export function ChainAbstractionCase() {
             their money.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            For us, it meant something more important: We were in a unique
-            position to use our existing infrastructure, technical knowledge,
-            and brand to solve a growing Web3 problem in a way no one could.
+            <strong>
+              For us, it meant something more important: We were in a unique
+              position to use our existing infrastructure, technical knowledge,
+              and brand to solve a growing Web3 problem in a way no one could.
+            </strong>
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            We could realize Particle’s vision across the entire ecosystem, at
-            massive scale.
+            <strong>
+              We could realize Particle’s vision across the entire ecosystem, at
+              massive scale.
+            </strong>
           </p>
           <p className="mt-4 text-lg leading-relaxed">
             However, if we were going to do this, we had to make a transition:
@@ -401,7 +381,7 @@ export function ChainAbstractionCase() {
 
       <section className="scroll-mt-24">
         <Chapter id="strategy" n="03" title="Our strategy">
-          <p className="mt-5 text-lg leading-relaxed">This was the plan.</p>
+          <p className="mt-5 text-lg italic leading-relaxed">This was the plan.</p>
           <ol className="mt-8 grid gap-3">
             {[
               {
@@ -411,28 +391,33 @@ export function ChainAbstractionCase() {
               },
               {
                 n: "02",
+                emphasize: true,
                 title: "Position a solution that was viable for us.",
                 dek: "A product we could actually ship, from the wallet infrastructure and account abstraction we already had.",
               },
               {
                 n: "03",
+                emphasize: true,
                 title:
                   "Build a place in the ecosystem where we were the leaders.",
                 dek: "A home for the category: the map, the coalition, the rooms, so the conversation happened in a place we led.",
               },
               {
                 n: "04",
+                emphasize: true,
                 title: "Create the hype.",
                 dek: "Once the problem was obvious, the solution was on the table, and we had a place in the ecosystem, we used that attention.",
               },
               {
                 n: "05",
+                emphasize: true,
                 title:
                   "Raise funds with that solution, so we could build it.",
                 dek: "The narrative and the solution were what we took to raise, so we could actually build what we had positioned.",
               },
               {
                 n: "06",
+                emphasize: true,
                 title:
                   "Launch our token, because the system we had in mind needed it.",
                 dek: "The token was not an add-on of the hype. The system we had in mind needed it, and we used the moment to launch.",
@@ -447,11 +432,11 @@ export function ChainAbstractionCase() {
                 </span>
                 <div>
                   <p className="font-display text-xl leading-snug">
-                    {step.title}
+                    {step.emphasize ? <strong>{step.title}</strong> : step.title}
                   </p>
                   {step.dek ? (
                     <p className="mt-1 text-base leading-relaxed text-muted">
-                      {step.dek}
+                      {step.emphasize ? <strong>{step.dek}</strong> : step.dek}
                     </p>
                   ) : null}
                 </div>
@@ -595,7 +580,7 @@ export function ChainAbstractionCase() {
         <p className="px-3 text-center text-sm tracking-[0.2em] uppercase opacity-60">
           Enter Universal Accounts
         </p>
-        <p className="mt-5 px-3 text-center font-display text-[clamp(1.05rem,4.1vw,3.35rem)] leading-none tracking-tight whitespace-nowrap">
+        <p className="mt-5 px-3 text-center font-display text-[clamp(1.05rem,4.1vw,3.35rem)] italic font-bold leading-none tracking-tight whitespace-nowrap">
           One account. One balance. Any chain.
         </p>
         <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
@@ -1090,9 +1075,11 @@ export function ChainAbstractionCase() {
       <section className="scroll-mt-24">
         <Chapter id="results" n="09" title="Results">
           <p className="mt-5 text-lg leading-relaxed">
-            The narrative moved capital. Teams raised on chain abstraction.
-            Analysts wrote it into the year ahead. We used it in public for
-            a $25M raise.
+            <strong>
+              The narrative moved capital. Teams raised on chain abstraction.
+              Analysts wrote it into the year ahead. We used it in public for
+              a $25M raise.
+            </strong>
           </p>
         </Chapter>
 
@@ -1162,15 +1149,18 @@ export function ChainAbstractionCase() {
 
         <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
-            We named the destination and shipped the account that made the
-            definition real. What that account became in the market is the
-            next case.
+            <strong>
+              We named the destination and shipped the account that made the
+              definition real. What that account became in the market is the
+              next case.
+            </strong>
           </p>
-          <p className="mt-8 font-display text-2xl">
+          <p className="mt-8 font-display text-2xl font-bold">
             One account. One balance. Any chain.
           </p>
-          <p className="mt-8 text-base leading-relaxed text-muted">
-            Also:{" "}
+          <p className="mt-8 text-base leading-relaxed">
+            <strong>
+              Also:{" "}
             <Link
               to="/c/$slug"
               params={{ slug: "technical" }}
@@ -1194,6 +1184,7 @@ export function ChainAbstractionCase() {
               Real-World Value
             </Link>
             .
+            </strong>
           </p>
         </div>
       </section>
@@ -1387,8 +1378,8 @@ export function ChainAbstractionCase() {
 
         <div className="mx-auto mt-12 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
-            What the account became in the market is Universal X: the product
-            that put real money through this technology. That story is the
+            The same technology went on to support UniversalX, the product
+            where people put real money behind the narrative. That is the
             next case.
           </p>
         </div>

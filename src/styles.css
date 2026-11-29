@@ -73,6 +73,11 @@
     text-wrap: pretty;
   }
 
+  strong,
+  b {
+    font-weight: 700;
+  }
+
   ::selection {
     background: var(--color-fg);
     color: var(--color-bg);
