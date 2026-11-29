@@ -55,7 +55,7 @@ function Chapter({
 }) {
   return (
     <div className="mx-auto max-w-2xl px-5 pt-20 sm:px-6">
-      <p className="text-sm tracking-[0.16em] text-faint uppercase">{n}</p>
+      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">{n}</p>
       <h2
         id={id}
         className="mt-3 scroll-mt-28 font-display text-3xl sm:text-4xl"
@@ -104,7 +104,7 @@ function Subhead({
   return (
     <h3
       id={id}
-      className={`scroll-mt-28 text-sm tracking-[0.16em] text-faint uppercase ${className}`.trim()}
+      className={`scroll-mt-28 text-sm font-medium tracking-[0.16em] text-fg uppercase ${className}`.trim()}
     >
       {children}
     </h3>
@@ -139,7 +139,7 @@ function ArticleHead({
         className="aspect-[16/9] w-full shrink-0 object-cover sm:h-[4.75rem] sm:w-36 sm:aspect-auto"
       />
       <div className="min-w-0">
-        <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+        <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
           {kicker}
         </p>
         <h3 className="mt-1 font-display text-xl leading-snug group-hover:underline sm:text-2xl">
@@ -181,7 +181,7 @@ function Territory() {
     <div className="grid gap-8 sm:grid-cols-3">
       {lanes.map((lane) => (
         <div key={lane.label}>
-          <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+          <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
             {lane.label}
           </p>
           <ul className="mt-3 space-y-1.5">
@@ -230,7 +230,7 @@ export function ChainAbstractionCase() {
         aria-label="Contents"
         className="mx-auto mt-10 max-w-3xl border-y border-rule px-5 py-6 sm:px-6"
       >
-        <p className="text-sm tracking-[0.16em] text-faint uppercase">
+        <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
           Contents
         </p>
         <ol className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-base">
@@ -240,7 +240,7 @@ export function ChainAbstractionCase() {
               className={"children" in item && item.children ? "basis-full" : undefined}
             >
               <a href={`#${item.id}`} className="min-h-11 hover:underline">
-                <span className="text-faint">
+                <span className="text-muted">
                   {String(i + 1).padStart(2, "0")}{" "}
                 </span>
                 {item.label}
@@ -416,7 +416,7 @@ export function ChainAbstractionCase() {
               className="h-20 w-20 shrink-0 rounded-full object-cover object-[center_20%]"
             />
             <div className="min-w-0">
-              <p className="text-sm tracking-[0.16em] text-faint uppercase">
+              <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
                 My role
               </p>
               <p className="mt-2 text-lg leading-relaxed text-fg">
@@ -500,7 +500,7 @@ export function ChainAbstractionCase() {
                 key={step.n}
                 className="flex gap-5 border border-rule bg-surface px-5 py-4"
               >
-                <span className="font-display text-2xl text-faint">
+                <span className="font-display text-2xl text-muted">
                   {step.n}
                 </span>
                 <div>
@@ -525,7 +525,7 @@ export function ChainAbstractionCase() {
         <DarkBand>
         <p
           id="positioning-problem"
-          className="scroll-mt-28 text-sm tracking-[0.16em] uppercase opacity-60"
+          className="scroll-mt-28 text-sm font-medium tracking-[0.16em] uppercase opacity-90"
         >
           Step 1 · Defining the problem in public
         </p>
@@ -543,7 +543,7 @@ export function ChainAbstractionCase() {
           />
         </div>
         <Body>
-          <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+          <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
             Key findings
           </p>
           <ol className="mt-8 grid gap-12 sm:grid-cols-2">
@@ -756,7 +756,7 @@ export function ChainAbstractionCase() {
         </div>
 
         <div className="mt-12 bg-invert py-16 text-invert-fg sm:py-20">
-        <p className="px-3 text-center text-sm tracking-[0.2em] uppercase opacity-60">
+        <p className="px-3 text-center text-sm font-medium tracking-[0.2em] uppercase opacity-90">
           Enter Universal Accounts
         </p>
         <p className="mt-5 px-3 text-center font-display text-[clamp(1.05rem,4.1vw,3.35rem)] italic font-bold leading-none tracking-tight whitespace-nowrap">
@@ -791,7 +791,7 @@ export function ChainAbstractionCase() {
 
           <ol className="mt-10 grid gap-10 sm:grid-cols-3">
             <li>
-              <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+              <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
                 01
               </p>
               <p className="mt-2 font-display text-xl">Universal Accounts</p>
@@ -802,7 +802,7 @@ export function ChainAbstractionCase() {
               </p>
             </li>
             <li>
-              <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+              <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
                 02
               </p>
               <p className="mt-2 font-display text-xl">Universal Liquidity</p>
@@ -814,7 +814,7 @@ export function ChainAbstractionCase() {
               </p>
             </li>
             <li>
-              <p className="text-sm tracking-[0.16em] uppercase opacity-60">
+              <p className="text-sm font-medium tracking-[0.16em] uppercase opacity-90">
                 03
               </p>
               <p className="mt-2 font-display text-xl">Universal Gas</p>
@@ -933,39 +933,14 @@ export function ChainAbstractionCase() {
             front of people. That started with the content strategy.
           </p>
           <Subhead>01 · Content</Subhead>
-          <Subhead>Content strategy · The map</Subhead>
+          <Subhead>Content strategy</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
             We mapped which projects mattered most to rally behind the
             cause: who could play, and how.
           </p>
         </div>
 
-      <DarkBand>
-        <ArticleHead
-          href="https://blog.particle.network/chain-abstraction-landscape-report/"
-          kicker="Article · April 2024"
-          title="Mapping the territory"
-          dek="A map of projects working on chain abstraction."
-          thumb={`${img}/landscape.jpg`}
-          thumbAlt="Navigating the chain abstraction landscape"
-        />
-        <Body>
-          <p className="mb-8 text-lg leading-relaxed">
-            Who was in which lane.
-          </p>
-          <Territory />
-          <figure className="mt-10">
-            <img
-              src={`${img}/landscape-map.png`}
-              alt="Chain abstraction landscape: comprehensive, orchestration, and foundational approaches"
-              className="w-full"
-            />
-            <figcaption className="mt-3 text-base leading-relaxed opacity-70">
-              Comprehensive, orchestration, and foundational approaches.
-            </figcaption>
-          </figure>
-        </Body>
-      </DarkBand>
+
 
         <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
           <Subhead className="mt-0">Content distribution</Subhead>
@@ -974,8 +949,8 @@ export function ChainAbstractionCase() {
             piece, and the landscape map were the pieces we could take into
             those rooms and leave in the feed. They named the tax and the
             destination, and they showed who could stand in the category. The
-            articles themselves stay in The positioning, and in the content
-            strategy above.
+            articles themselves stay in The positioning. The landscape map is
+            in Partners.
           </p>
 
           <Subhead>02 · Research</Subhead>
@@ -990,8 +965,9 @@ export function ChainAbstractionCase() {
               something it could not ignore.
             </li>
             <li>
-              The landscape map above was research we also used as content:
-              who was in which lane, and who could stand in the category.
+              The landscape map, in Partners, was research we also used as
+              content: who was in which lane, and who could stand in the
+              category.
             </li>
           </ul>
 
@@ -1004,16 +980,9 @@ export function ChainAbstractionCase() {
             stages and Spaces. A definition on a blog does not move an
             industry. Those rooms, with their photos, stay in Partners.
           </p>
-          <Subhead>The echo</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
-            The test was whether other people would say it. Polygon on the
-            AggLayer, NEAR and Illia Polosukhin, Arcana, and Messari’s Crypto
-            Theses 2025 treated chain abstraction as a category, not a
-            Particle product. Teams such as Mono, Tria, OneBalance, Arcana,
-            and Okto started shipping under the same phrasing: one account,
-            one balance, any chain. That echo is the proof the channels
-            reached past our own audience. The quotes and product shots stay
-            in Partners.
+            The echo, the proof the channels reached past our own audience,
+            is in Results.
           </p>
           <p className="mt-5 text-lg leading-relaxed">
             And, in the channels we had chosen:
@@ -1036,10 +1005,42 @@ export function ChainAbstractionCase() {
             in rehearsal.
           </p>
           <p className="mt-4 text-lg leading-relaxed">
-            That was how we took an MVP to market: the campaigns could point
-            to something people could actually use. The photos stay in
-            Launching.
+            That was how we took an MVP to market: a preparation for launch,
+            so the campaigns could point to something people could actually
+            use.
           </p>
+          <p className="mt-4 text-lg leading-relaxed">
+            By the time we were ready to go live, Particle Pioneer had 1.6
+            million users, more than 200 million Universal Account testnet
+            transactions, and four waves of co-testnets with 11 Coalition
+            members, including Arbitrum, Base, Berachain, and Taiko.
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            Source: “Universal Accounts Are Going Live,” Particle Network, 9
+            September 2024.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <figure>
+              <img
+                src={`${img}/cotestnet1.jpg`}
+                alt="Particle Pioneer co-testnet"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="mt-2 text-base text-muted">
+                Pioneer · co-testnet
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src={`${img}/cotestnet2.jpg`}
+                alt="Pioneer testnet, in use"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="mt-2 text-base text-muted">
+                Pioneer · testnet
+              </figcaption>
+            </figure>
+          </div>
 
           <Subhead>05 · Ecosystem initiatives</Subhead>
           <p className="mt-5 text-lg leading-relaxed">
@@ -1104,7 +1105,7 @@ export function ChainAbstractionCase() {
             networks signed on.
           </p>
 
-          <p className="mt-10 text-sm tracking-[0.16em] uppercase opacity-60">
+          <p className="mt-10 text-sm font-medium tracking-[0.16em] uppercase opacity-90">
             The rooms
           </p>
           <div className="mt-5">
@@ -1144,6 +1145,192 @@ export function ChainAbstractionCase() {
         </Body>
       </DarkBand>
 
+      <DarkBand>
+        <ArticleHead
+          href="https://blog.particle.network/chain-abstraction-landscape-report/"
+          kicker="Article · April 2024"
+          title="Mapping the territory"
+          dek="A map of projects working on chain abstraction."
+          thumb={`${img}/landscape.jpg`}
+          thumbAlt="Navigating the chain abstraction landscape"
+        />
+        <Body>
+          <p className="mb-8 text-lg leading-relaxed">
+            Who was in which lane.
+          </p>
+          <Territory />
+          <figure className="mt-10">
+            <img
+              src={`${img}/landscape-map.png`}
+              alt="Chain abstraction landscape: comprehensive, orchestration, and foundational approaches"
+              className="w-full"
+            />
+            <figcaption className="mt-3 text-base leading-relaxed opacity-70">
+              Comprehensive, orchestration, and foundational approaches.
+            </figcaption>
+          </figure>
+        </Body>
+      </DarkBand>
+
+      <section className="scroll-mt-24">
+        <Chapter id="aligning-the-team" n="07" title="Aligning the team">
+          <Placeholder>
+            How you worked with product, engineering, BD, and leadership
+            around this narrative.
+          </Placeholder>
+        </Chapter>
+      </section>
+      <section className="scroll-mt-24">
+        <Chapter id="launching" n="08" title="Launching">
+          <p className="mt-5 text-lg leading-relaxed">
+            The testnet was the preparation. Pioneer, the co-testnets, and
+            the people who sent, swapped, and held a unified balance while
+            the network was still in rehearsal, stay in Channels and
+            campaigns, under MVP / testnet.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed">
+            The launch was Universal Accounts on mainnet.
+          </p>
+          <Subhead>Early Access</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            On 9 September 2024 we published “Universal Accounts Are Going
+            Live.” The mainnet release would come in two stages: Early Access
+            and Public Beta. Pioneer became the waitlist for go-live. Early
+            Access would put a mainnet implementation of Universal Accounts,
+            Universal Liquidity, and Universal Gas live across Ethereum, BNB
+            Chain, Arbitrum, Optimism, and Base: one address, a unified
+            balance, send, receive, and convert, and gas paid in whatever the
+            user already held.
+          </p>
+        </Chapter>
+
+      <DarkBand>
+        <ArticleHead
+          href="https://blog.particle.network/universal-accounts-are-going-live/"
+          kicker="Article · September 2024"
+          title="Universal Accounts Are Going Live"
+          dek="The mainnet release, in two stages: Early Access and Public Beta."
+          thumb={`${img}/ua-going-live.png`}
+          thumbAlt="Universal Accounts Are Going Live"
+        />
+      </DarkBand>
+
+        <div className="mx-auto mt-14 max-w-2xl px-5 sm:px-6">
+          <Subhead className="mt-0">Universal Accounts on mainnet</Subhead>
+          <p className="mt-5 text-lg leading-relaxed">
+            On 3 December 2024 we debuted Universal Accounts on mainnet
+            through UniversalX, the first chain-agnostic, non-custodial
+            trading platform: deposit from 12 EVM chains and Solana, trade
+            with a unified balance, pay gas in any token, no bridge. “With
+            UniversalX’s release, the world will get to experience Universal
+            Accounts for the first time.” The Universal SDK would follow, so
+            other teams could integrate the same accounts.
+          </p>
+        </div>
+
+      <DarkBand>
+        <ArticleHead
+          href="https://blog.particle.network/universalx/"
+          kicker="Article · December 2024"
+          title="UniversalX: The First Chain-Agnostic Trading Platform"
+          dek="Universal Accounts on mainnet, via the first chain-abstracted app."
+          thumb={`${img}/universalx-launch.png`}
+          thumbAlt="UniversalX: The First Chain-Agnostic Trading Platform"
+        />
+        <Body>
+          <p className="text-lg leading-relaxed">
+            One account. One balance. Any chain. What that account did in
+            the market is in Results.
+          </p>
+        </Body>
+      </DarkBand>
+
+        <div className="mx-auto max-w-2xl px-5 sm:px-6">
+          <Placeholder label="Draft">
+            <p>
+              Your exact role in the launch, beyond the public announcements
+              (both pieces ran under Word Abstractor), still needs to be
+              named.
+            </p>
+          </Placeholder>
+        </div>
+      </section>
+
+      <section className="scroll-mt-24">
+        <Chapter id="results" n="09" title="Results">
+          <p className="mt-5 text-lg leading-relaxed">
+            <strong>
+              The narrative moved capital. Teams raised on chain abstraction.
+              Analysts wrote it into the year ahead. We used it in public for
+              a $25M raise.
+            </strong>
+          </p>
+        </Chapter>
+
+        <div className="mx-auto mt-12 grid max-w-3xl gap-12 px-5 sm:grid-cols-2 sm:px-6">
+          <div>
+            <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              Particle
+            </p>
+            <ul className="mt-6 space-y-8 border-t border-rule pt-8">
+              <li>
+                <p className="font-display text-5xl tracking-tight">$25M</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Raised to unify all chains. Alibaba Group, Binance Labs,
+                  Avalanche, Spartan, and others.
+                </p>
+              </li>
+              <li>
+                <p className="font-display text-5xl tracking-tight">110,900</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Universal Accounts, Q1 2025. +557.6% quarter on quarter.
+                  Messari.
+                </p>
+              </li>
+              <li>
+                <p className="font-display text-5xl tracking-tight">250</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  dApps committed to integrate. 90+ live. 60+ Coalition
+                  networks.
+                </p>
+              </li>
+              <li>
+                <p className="font-display text-5xl tracking-tight">$15B</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Volume processed through Universal Accounts.
+                </p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+              The industry
+            </p>
+            <ul className="mt-6 space-y-8 border-t border-rule pt-8">
+              <li>
+                <p className="font-display text-5xl tracking-tight">$2.3B+</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Raised across the chain abstraction and interop map by early
+                  2025. Seventy-two projects.
+                </p>
+              </li>
+              <li>
+                <p className="font-display text-5xl tracking-tight">80+</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Projects on the Chain Abstraction Hub. A year earlier the
+                  term barely had a definition.
+                </p>
+              </li>
+              <li>
+                <p className="font-display text-5xl tracking-tight">$35B+</p>
+                <p className="mt-2 text-base leading-relaxed text-muted">
+                  Cumulative FDV of live tokens in that map.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
       <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
         <Subhead className="mt-0">The echo</Subhead>
         <p className="mt-5 text-lg leading-relaxed">
@@ -1153,6 +1340,13 @@ export function ChainAbstractionCase() {
           not need to know which chain they are on. NEAR called it the next
           frontier. Arcana named the same primitive: one balance. Messari
           put it on the 2025 list.
+        </p>
+        <p className="mt-5 text-lg leading-relaxed">
+          Polygon on the AggLayer, NEAR and Illia Polosukhin, Arcana, and
+          Messari’s Crypto Theses 2025 treated chain abstraction as a
+          category, not a Particle product. Teams such as Mono, Tria,
+          OneBalance, Arcana, and Okto started shipping under the same
+          phrasing: one account, one balance, any chain.
         </p>
       </div>
 
@@ -1184,7 +1378,7 @@ export function ChainAbstractionCase() {
       </div>
 
       <div className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
-        <p className="text-sm tracking-[0.16em] text-faint uppercase">
+        <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
           Elsewhere
         </p>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
@@ -1220,122 +1414,6 @@ export function ChainAbstractionCase() {
           </Carousel>
         </div>
       </div>
-
-      <section className="scroll-mt-24">
-        <Chapter id="aligning-the-team" n="07" title="Aligning the team">
-          <Placeholder>
-            How you worked with product, engineering, BD, and leadership
-            around this narrative.
-          </Placeholder>
-        </Chapter>
-      </section>
-      <section className="scroll-mt-24">
-        <Chapter id="launching" n="08" title="Launching">
-          <Subhead>Pioneer</Subhead>
-          <p className="mt-5 text-lg leading-relaxed">
-            Pioneer was the testnet. Co-testnets with partners. People sent,
-            swapped, and held a unified balance while the network was still
-            in rehearsal.
-          </p>
-        </Chapter>
-        <div className="mx-auto mt-10 grid max-w-3xl gap-4 px-5 sm:grid-cols-2 sm:px-6">
-          <figure>
-            <img
-              src={`${img}/cotestnet1.jpg`}
-              alt="Particle Pioneer co-testnet"
-              className="aspect-[3/2] w-full object-cover"
-            />
-            <figcaption className="mt-2 text-base text-muted">
-              Pioneer · co-testnet
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src={`${img}/cotestnet2.jpg`}
-              alt="Pioneer testnet, in use"
-              className="aspect-[3/2] w-full object-cover"
-            />
-            <figcaption className="mt-2 text-base text-muted">
-              Pioneer · testnet
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="scroll-mt-24">
-        <Chapter id="results" n="09" title="Results">
-          <p className="mt-5 text-lg leading-relaxed">
-            <strong>
-              The narrative moved capital. Teams raised on chain abstraction.
-              Analysts wrote it into the year ahead. We used it in public for
-              a $25M raise.
-            </strong>
-          </p>
-        </Chapter>
-
-        <div className="mx-auto mt-12 grid max-w-3xl gap-12 px-5 sm:grid-cols-2 sm:px-6">
-          <div>
-            <p className="text-sm tracking-[0.16em] text-faint uppercase">
-              Particle
-            </p>
-            <ul className="mt-6 space-y-8 border-t border-rule pt-8">
-              <li>
-                <p className="font-display text-5xl tracking-tight">$25M</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Raised to unify all chains. Alibaba Group, Binance Labs,
-                  Avalanche, Spartan, and others.
-                </p>
-              </li>
-              <li>
-                <p className="font-display text-5xl tracking-tight">110,900</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Universal Accounts, Q1 2025. +557.6% quarter on quarter.
-                  Messari.
-                </p>
-              </li>
-              <li>
-                <p className="font-display text-5xl tracking-tight">250</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  dApps committed to integrate. 90+ live. 60+ Coalition
-                  networks.
-                </p>
-              </li>
-              <li>
-                <p className="font-display text-5xl tracking-tight">$15B</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Volume processed through Universal Accounts.
-                </p>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm tracking-[0.16em] text-faint uppercase">
-              The industry
-            </p>
-            <ul className="mt-6 space-y-8 border-t border-rule pt-8">
-              <li>
-                <p className="font-display text-5xl tracking-tight">$2.3B+</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Raised across the chain abstraction and interop map by early
-                  2025. Seventy-two projects.
-                </p>
-              </li>
-              <li>
-                <p className="font-display text-5xl tracking-tight">80+</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Projects on the Chain Abstraction Hub. A year earlier the
-                  term barely had a definition.
-                </p>
-              </li>
-              <li>
-                <p className="font-display text-5xl tracking-tight">$35B+</p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Cumulative FDV of live tokens in that map.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
 
         <div className="mx-auto mt-16 max-w-2xl px-5 sm:px-6">
           <p className="text-lg leading-relaxed">
@@ -1575,7 +1653,7 @@ export function ChainAbstractionCase() {
         </div>
 
         <div className="mx-auto mt-16 max-w-xl px-5 sm:px-6">
-          <p className="text-sm tracking-[0.16em] text-faint uppercase">
+          <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
             Next
           </p>
           <Link
@@ -1590,7 +1668,7 @@ export function ChainAbstractionCase() {
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
-            <p className="mt-4 text-sm tracking-[0.16em] text-faint uppercase">
+            <p className="mt-4 text-sm font-medium tracking-[0.16em] text-fg uppercase">
               Case study · Retail
             </p>
             <h3 className="mt-1 font-display text-2xl group-hover:underline">
