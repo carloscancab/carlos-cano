@@ -271,18 +271,19 @@ function Pair({ children }: { children: ReactNode }) {
 }
 
 function Glance({ rows }: { rows: [string, string][] }) {
+  const wide = new Set(["Mine", "Results"]);
   return (
-    <div className="mx-auto mt-10 max-w-2xl border border-rule bg-surface px-5 py-8 sm:px-6">
-      <p className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+    <div className="mx-auto mt-8 max-w-2xl border border-rule bg-surface px-5 py-5 sm:px-6">
+      <p className="text-[11px] font-medium tracking-[0.16em] text-fg uppercase">
         At a glance
       </p>
-      <dl className="mt-6 space-y-5">
+      <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
         {rows.map(([k, v]) => (
-          <div key={k}>
-            <dt className="text-sm font-medium tracking-[0.16em] text-fg uppercase">
+          <div key={k} className={wide.has(k) ? "sm:col-span-2" : undefined}>
+            <dt className="text-[11px] font-medium tracking-[0.16em] text-fg uppercase">
               {k}
             </dt>
-            <dd className="mt-1.5 text-lg leading-relaxed">{v}</dd>
+            <dd className="mt-1 text-sm leading-snug text-fg">{v}</dd>
           </div>
         ))}
       </dl>
@@ -296,8 +297,7 @@ export function UniversalXCase() {
       <Glance
         rows={[
           ["Role", "Senior Product Marketing Manager, Particle Network"],
-          ["Period", "December 2024 – August 2026"],
-          ["Team", "Led a team of six across BD and DevRel"],
+          ["Period", "2025–2026"],
           [
             "Mine",
             "GTM, positioning, and branding; growth program design; main UX writer of the platform; messaging for 150+ KOLs; partnerships with chains and launchpads.",
